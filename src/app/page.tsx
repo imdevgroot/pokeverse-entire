@@ -1,5 +1,5 @@
-import OrbitRing from '@/components/OrbitRing';
+import PortalHome from "./PortalHome";
 
 export default function Home() {
-  return <OrbitRing />;
+  return <PortalHome />;
 }

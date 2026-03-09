@@ -22,22 +22,22 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'PokéDex — The Complete Pokémon Database',
-  description: 'The definitive Pokémon data tool. Search, filter, compare, and explore all 1,025 Pokémon with complete forms, stats, moves, and competitive data.',
-  keywords: 'pokedex, pokemon, pokémon, all pokemon, pokemon stats, pokemon types, pokemon compare',
+  title: 'PokéPortal — The Ultimate Pokémon Hub',
+  description: 'Your all-in-one Pokémon portal. Latest news, Pokédex, TCG, team builder, calculators, and more — all in one place.',
+  keywords: 'pokedex, pokemon, pokémon, pokemon news, pokemon tcg, team builder, damage calculator, pokemon portal',
 
   openGraph: {
-    title: 'PokeDex v2',
-    description: 'The ultimate Pokemon database and toolkit',
-    url: 'https://pokedex-v2-nupeeks.vercel.app',
-    siteName: 'PokeDex v2',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'PokeDex v2' }],
+    title: 'PokéPortal v3',
+    description: 'Your all-in-one Pokémon hub — news, Pokédex, TCG, tools, and more.',
+    url: 'https://pokedex-v3-nupeeks.vercel.app',
+    siteName: 'PokéPortal v3',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'PokéPortal v3' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PokeDex v2',
-    description: 'The ultimate Pokemon database and toolkit',
+    title: 'PokéPortal v3',
+    description: 'Your all-in-one Pokémon hub — news, Pokédex, TCG, tools, and more.',
     images: ['/opengraph-image'],
   },
 };
