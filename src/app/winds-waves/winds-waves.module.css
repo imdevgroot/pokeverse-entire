@@ -1,0 +1,643 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #7a8aa0;
+  margin-bottom: 24px;
+}
+.breadcrumbLink { color: #4fc3f7; text-decoration: none; }
+.breadcrumbLink:hover { text-decoration: underline; }
+.breadcrumbSep { color: #1e2d42; }
+.breadcrumbCurrent { color: #b0bec5; }
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+.heroThumb {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1e2d42;
+}
+
+.heroImg {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s;
+}
+
+.heroThumb:hover .heroOverlay { background: rgba(0,0,0,0.6); }
+
+.heroPlay {
+  width: 60px;
+  height: 60px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+.heroThumb:hover .heroPlay { transform: scale(1.08); }
+
+.heroPlayLabel {
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+  font-family: var(--font-body);
+  letter-spacing: 0.04em;
+}
+
+.heroMeta { display: flex; flex-direction: column; gap: 14px; }
+
+.heroMegaTag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #4fc3f7;
+  background: rgba(79,195,247,0.1);
+  border: 1px solid rgba(79,195,247,0.2);
+  padding: 3px 10px;
+  border-radius: 4px;
+  width: fit-content;
+  font-family: var(--font-display);
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  color: #e8edf5;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.heroDesc {
+  font-size: 14px;
+  color: #7a8aa0;
+  line-height: 1.7;
+}
+
+.heroStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.heroStat {
+  background: #0f1521;
+  border: 1px solid #1e2d42;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.heroStatLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7a8aa0;
+  margin-bottom: 3px;
+  font-family: var(--font-display);
+}
+
+.heroStatVal {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e8edf5;
+}
+
+.heroBtns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.heroBtnPrimary {
+  padding: 10px 22px;
+  background: #4fc3f7;
+  color: #080b12;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: var(--font-body);
+}
+.heroBtnPrimary:hover { background: #38b2e8; }
+
+.heroBtnSecondary {
+  padding: 10px 22px;
+  background: transparent;
+  color: #b0bec5;
+  border: 1px solid #1e2d42;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+  text-decoration: none;
+}
+.heroBtnSecondary:hover { border-color: #4fc3f7; color: #4fc3f7; }
+
+/* Section Nav */
+.sectionNav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  padding: 12px 16px;
+  background: #0f1521;
+  border: 1px solid #1e2d42;
+  border-radius: 10px;
+  position: sticky;
+  top: 56px;
+  z-index: 10;
+}
+
+.sectionNavBtn {
+  padding: 6px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #7a8aa0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+
+.sectionNavBtn:hover { background: #131c2e; color: #b0bec5; }
+.sectionNavBtnActive { background: rgba(79,195,247,0.1) !important; color: #4fc3f7 !important; }
+
+/* Content */
+.content { display: flex; flex-direction: column; gap: 48px; }
+
+.section { scroll-margin-top: 110px; }
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8edf5;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1e2d42;
+}
+
+.sectionDesc {
+  font-size: 13px;
+  color: #7a8aa0;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Trailer */
+.trailerWrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1e2d42;
+  cursor: pointer;
+  max-width: 800px;
+}
+
+.trailerThumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+
+.trailerOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: background 0.2s;
+}
+.trailerWrap:hover .trailerOverlay { background: rgba(0,0,0,0.65); }
+
+.trailerPlayBtn {
+  width: 72px;
+  height: 72px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+.trailerWrap:hover .trailerPlayBtn { transform: scale(1.08); }
+
+.trailerLabel { font-size: 13px; color: rgba(255,255,255,0.8); font-family: var(--font-body); }
+
+/* Starters */
+.starterGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.starterCard {
+  background: #0f1521;
+  border: 1px solid #1e2d42;
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.starterCard:hover { border-color: var(--starter-color, #4fc3f7); }
+
+.starterType {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+}
+
+.starterSprite {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  margin: 0 auto 12px;
+  display: block;
+  filter: brightness(0) invert(0.5);
+}
+
+.starterName {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #e8edf5;
+  margin-bottom: 4px;
+}
+.starterNumber { font-size: 11px; color: #7a8aa0; margin-bottom: 8px; }
+
+.starterTypeBadge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+}
+
+.starterDesc { font-size: 12px; color: #7a8aa0; line-height: 1.6; }
+
+/* New Pokemon */
+.pokemonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.pokemonCard {
+  display: flex;
+  gap: 14px;
+  background: #0f1521;
+  border: 1px solid #1e2d42;
+  border-radius: 10px;
+  padding: 14px;
+  align-items: center;
+  transition: border-color 0.2s;
+}
+.pokemonCard:hover { border-color: #2a3d52; }
+
+.pokemonSprite {
+  width: 72px;
+  height: 72px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  filter: brightness(0) invert(0.4);
+}
+
+.pokemonInfo { flex: 1; min-width: 0; }
+.pokemonName { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #e8edf5; }
+.pokemonNumber { font-size: 10px; color: #7a8aa0; margin-bottom: 4px; }
+.pokemonTypes { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+
+.typePill {
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.pokemonDesc { font-size: 11px; color: #7a8aa0; line-height: 1.5; }
+
+/* Region */
+.regionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.regionCard {
+  background: #0f1521;
+  border: 1px solid #1e2d42;
+  border-radius: 10px;
+  padding: 14px;
+  transition: border-color 0.2s;
+}
+.regionCard:hover { border-color: #2a3d52; }
+
+.regionCardName {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #e8edf5;
+  margin-bottom: 4px;
+}
+
+.regionCardBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #4fc3f7;
+  background: rgba(79,195,247,0.1);
+  padding: 2px 7px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+}
+
+.regionCardDesc { font-size: 12px; color: #7a8aa0; line-height: 1.5; }
+
+/* Characters */
+.characterList { display: flex; flex-direction: column; gap: 12px; }
+
+.characterCard {
+  display: flex;
+  gap: 16px;
+  background: #0f1521;
+  border: 1px solid #1e2d42;
+  border-radius: 10px;
+  padding: 16px;
+  align-items: flex-start;
+  transition: border-color 0.2s;
+}
+.characterCard:hover { border-color: #2a3d52; }
+
+.characterAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #131c2e;
+  border: 1px solid #1e2d42;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #7a8aa0;
+}
+
+.characterInfo { flex: 1; }
+.characterName { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #e8edf5; margin-bottom: 2px; }
+.characterRole { font-size: 11px; color: #4fc3f7; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; font-family: var(--font-display); }
+.characterDesc { font-size: 12px; color: #7a8aa0; line-height: 1.6; }
+
+/* Gameplay */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.featureCard {
+  background: #0f1521;
+  border: 1px solid #1e2d42;
+  border-radius: 10px;
+  padding: 16px;
+  transition: border-color 0.2s;
+}
+.featureCard:hover { border-color: #2a3d52; }
+
+.featureTitle {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #e8edf5;
+  margin-bottom: 6px;
+}
+.featureDesc { font-size: 12px; color: #7a8aa0; line-height: 1.6; }
+
+/* Pikachu */
+.pikachuGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.pikachuCard {
+  background: #0f1521;
+  border: 1px solid #1e2d42;
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.pikachuCard:hover { border-color: #f8d030; transform: translateY(-2px); }
+
+.pikachuSprite {
+  width: 72px;
+  height: 72px;
+  image-rendering: pixelated;
+  margin: 0 auto 8px;
+  display: block;
+}
+
+.pikachuName { font-size: 11px; font-weight: 600; color: #b0bec5; margin-bottom: 2px; }
+.pikachuGame { font-size: 10px; color: #4a5568; }
+
+/* News */
+.newsList { display: flex; flex-direction: column; gap: 0; }
+
+.newsItem {
+  padding: 16px 0;
+  border-bottom: 1px solid #1a2535;
+}
+.newsItem:last-child { border-bottom: none; }
+
+.newsItemDate { font-size: 11px; color: #4a5568; margin-bottom: 4px; }
+.newsItemTag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #4fc3f7;
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+}
+.newsItemTitle { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #e8edf5; margin-bottom: 4px; }
+.newsItemDesc { font-size: 13px; color: #7a8aa0; line-height: 1.5; }
+
+/* Pre-Order */
+.preorderGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.preorderCard {
+  background: #0f1521;
+  border: 1px solid #1e2d42;
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.preorderCard:hover { border-color: #2a3d52; }
+
+.preorderCardFeatured {
+  border-color: #4fc3f7;
+}
+
+.preorderFeaturedBadge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4fc3f7;
+  color: #080b12;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-family: var(--font-display);
+  white-space: nowrap;
+}
+
+.preorderTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #e8edf5;
+  margin-bottom: 4px;
+}
+
+.preorderPrice {
+  font-size: 26px;
+  font-weight: 700;
+  color: #4fc3f7;
+  font-family: var(--font-display);
+  margin-bottom: 14px;
+}
+
+.preorderItems {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.preorderItems li {
+  font-size: 12px;
+  color: #b0bec5;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.4;
+}
+
+.preorderItems li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4fc3f7;
+}
+
+/* Video Modal */
+.videoModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.videoModalInner {
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+}
+
+.videoModalClose {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  font-family: var(--font-body);
+}
+.videoModalClose:hover { opacity: 1; }
+
+.videoIframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  border: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .starterGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page { padding: 12px 16px 40px; }
+  .sectionNav { top: 0; }
+  .preorderGrid { grid-template-columns: 1fr; }
+}

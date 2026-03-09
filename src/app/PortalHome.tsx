@@ -13,59 +13,31 @@ const TYPE_COLORS: Record<string, string> = {
   steel: "#B8B8D0", fairy: "#EE99AC",
 };
 
-// ─── CURATED DATA ────────────────────────────────────────────
+// ─── DATA ─────────────────────────────────────────────────────
 const PINNED_PAGES = [
-  { id: "winds-waves", icon: "🌊", label: "Winds & Waves News", href: "#winds-waves", badge: "NEW" },
-  { id: "donut-maker", icon: "🍩", label: "Donut Maker", href: "/donut-maker", badge: null },
-  { id: "pokeopia", icon: "🏙️", label: "Pokéopia News", href: "#pokeopia", badge: "NEW" },
-  { id: "frlg", icon: "🔥", label: "FireRed & LeafGreen News", href: "#frlg", badge: null },
+  { id: "winds-waves", label: "Winds & Waves News", href: "/winds-waves" },
+  { id: "donut-maker", label: "Donut Maker", href: "/donut-maker" },
+  { id: "pokeopia", label: "Pokeopia News", href: "/pokeopia" },
+  { id: "frlg", label: "FireRed & LeafGreen News", href: "/frlg" },
 ];
 
 const FAVORITES_DEFAULT = [
-  { id: "pokedex", icon: "📖", label: "Pokédex", href: "/pokedex" },
-  { id: "tcg", icon: "🃏", label: "Cardex / TCG Library", href: "/tcg/sets" },
-  { id: "team-builder", icon: "⚔️", label: "Team Builder", href: "/tools/team-weakness" },
-  { id: "tracker", icon: "✅", label: "Pokédex Tracker", href: "/compare" },
-  { id: "damage-calc", icon: "💥", label: "Damage Calculator", href: "/tools/damage" },
-  { id: "horizons", icon: "🌅", label: "Pokémon Horizons", href: "#horizons" },
+  { id: "pokedex", label: "Pokedex", href: "/pokedex" },
+  { id: "tcg", label: "Cardex / TCG Library", href: "/tcg/sets" },
+  { id: "team-builder", label: "Team Builder", href: "/tools/team-weakness" },
+  { id: "tracker", label: "Pokedex Tracker", href: "/compare" },
+  { id: "damage-calc", label: "Damage Calculator", href: "/tools/damage" },
+  { id: "horizons", label: "Pokemon Horizons", href: "/horizons" },
 ];
 
 const FORGOTTEN_FORMS = [
-  {
-    id: 720, name: "Hoopa Unbound", game: "Pokémon Omega Ruby & Alpha Sapphire",
-    desc: "Hoopa Unbound was obtainable only by using the Prison Bottle — a limited in-game item distributed via event.",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/720-unbound.png",
-  },
-  {
-    id: 647, name: "Keldeo Resolute Form", game: "Pokémon Black 2 & White 2",
-    desc: "Keldeo transforms into its Resolute Form only after learning Secret Sword, a move available through a now-expired event.",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/647-resolute.png",
-  },
-  {
-    id: 746, name: "Wishiwashi School Form", game: "Pokémon Sun & Moon",
-    desc: "A single, weak fish that becomes a massive school at level 20+. Often overlooked in competitive play.",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/746-school.png",
-  },
-  {
-    id: 710, name: "Pumpkaboo Super Size", game: "Pokémon X & Y",
-    desc: "One of four size variants of Pumpkaboo — Super Size has the highest HP but slowest Speed of them all.",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/710-super.png",
-  },
-  {
-    id: 774, name: "Minior Core Form", game: "Pokémon Sun & Moon",
-    desc: "Minior reveals its colorful core form when its HP drops below 50% — the color is determined at catch and can never change.",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/774-red-meteor.png",
-  },
-  {
-    id: 745, name: "Lycanroc Dusk Form", game: "Pokémon Ultra Sun & Ultra Moon",
-    desc: "Obtainable only by evolving Rockruff with the Own Tempo ability during the evening — a form many players missed entirely.",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/745-dusk.png",
-  },
-  {
-    id: 422, name: "Shellos West Sea", game: "Pokémon Diamond & Pearl",
-    desc: "East vs. West Sea Shellos differ based on where they are found in Sinnoh — regional variants before they were mainstream.",
-    sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/422.png",
-  },
+  { id: 720, name: "Hoopa Unbound", game: "Omega Ruby & Alpha Sapphire", desc: "Hoopa Unbound was obtainable only by using the Prison Bottle — a limited in-game item distributed via event.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/720-unbound.png" },
+  { id: 647, name: "Keldeo Resolute Form", game: "Black 2 & White 2", desc: "Transforms only after learning Secret Sword, available through a now-expired event.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/647-resolute.png" },
+  { id: 746, name: "Wishiwashi School Form", game: "Sun & Moon", desc: "A single, weak fish that becomes a massive school at level 20+. Often overlooked in competitive play.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/746-school.png" },
+  { id: 710, name: "Pumpkaboo Super Size", game: "X & Y", desc: "One of four size variants. Super Size has the highest HP but slowest Speed.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/710-super.png" },
+  { id: 745, name: "Lycanroc Dusk Form", game: "Ultra Sun & Ultra Moon", desc: "Evolve Rockruff with Own Tempo during the evening — a form many players missed entirely.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/745-dusk.png" },
+  { id: 774, name: "Minior Core Form", game: "Sun & Moon", desc: "Minior reveals its colorful core when HP drops below 50%. The color is set at capture and never changes.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/774-red-meteor.png" },
+  { id: 422, name: "Shellos West Sea", game: "Diamond & Pearl", desc: "East vs. West Sea Shellos differ by location in Sinnoh — regional variants before they were mainstream.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/422.png" },
 ];
 
 const PIKACHU_FORMS = [
@@ -80,114 +52,59 @@ const PIKACHU_FORMS = [
 ];
 
 const WW_NEWS = [
-  {
-    tag: "Winds & Waves",
-    title: "Official Announcement Trailer — Pokémon Winds & Waves",
-    desc: "The long-awaited next mainline Pokémon title is officially announced. Watch the full reveal trailer.",
-    date: "Mar 8, 2025",
-    thumb: null,
-    youtubeId: "dQw4w9WgXcQ", // placeholder
-    emoji: "🌊",
-  },
-  {
-    tag: "New Pokémon",
-    title: "New Starter Trio Revealed for Winds & Waves",
-    desc: "Three brand-new starter Pokémon representing the game's aquatic, wind, and storm themes.",
-    date: "Mar 8, 2025",
-    thumb: null,
-    emoji: "🌿",
-  },
-  {
-    tag: "Gameplay",
-    title: "Open-World Sailing Mechanic Confirmed",
-    desc: "Players can traverse massive oceanic regions with a fully controllable sailboat — Pokémon will appear in the wild ocean.",
-    date: "Mar 7, 2025",
-    thumb: null,
-    emoji: "⛵",
-  },
-  {
-    tag: "Characters",
-    title: "New Rival & Professor Introduced",
-    desc: "Meet your rival Maren and the region\'s Pokémon professor, Professor Coral.",
-    date: "Mar 7, 2025",
-    thumb: null,
-    emoji: "👤",
-  },
+  { tag: "Winds & Waves", title: "New Starter Trio Revealed", desc: "Three brand-new starter Pokemon representing aquatic, wind, and storm themes.", date: "Mar 8, 2025" },
+  { tag: "Gameplay", title: "Open-World Sailing Mechanic Confirmed", desc: "Traverse massive oceanic regions with a fully controllable sailboat. Pokemon appear in the wild ocean.", date: "Mar 7, 2025" },
+  { tag: "Characters", title: "New Rival & Professor Introduced", desc: "Meet your rival Maren and Professor Coral, the region's Pokemon professor.", date: "Mar 7, 2025" },
 ];
 
 const WW_CHARACTERS = [
-  { name: "Maren", emoji: "👩", desc: "Your rival" },
-  { name: "Prof. Coral", emoji: "🧑‍🔬", desc: "Region prof" },
-  { name: "Lena", emoji: "👧", desc: "Your partner" },
-  { name: "Captain Rex", emoji: "🧔", desc: "Sea captain" },
-  { name: "Kira", emoji: "🙎‍♀️", desc: "Gym Leader" },
+  { name: "Maren", role: "Rival" },
+  { name: "Prof. Coral", role: "Professor" },
+  { name: "Lena", role: "Partner" },
+  { name: "Captain Rex", role: "Sea Captain" },
+  { name: "Kira", role: "Gym Leader" },
 ];
 
 const POKEOPIA_NEWS = [
-  {
-    tag: "Pokéopia",
-    title: "Pokémon Pokéopia — City-Building Meets Pokémon Battles",
-    desc: "Build your dream Pokémon city, attract Pokémon residents, and defend it from rival trainers.",
-    date: "Feb 20, 2025",
-    emoji: "🏙️",
-  },
-  {
-    tag: "Feature",
-    title: "Pokéopia Season 2 Update Drops With New Districts",
-    desc: "New beach district, industrial quarter, and festival grounds added in the Season 2 content drop.",
-    date: "Feb 18, 2025",
-    emoji: "🏗️",
-  },
-  {
-    tag: "Event",
-    title: "Pokéopia Valentine\'s Festival — Limited Pokémon",
-    desc: "Luvdisc, Sylveon, and Gardevoir are featured in the limited Valentine\'s event through Feb 28.",
-    date: "Feb 14, 2025",
-    emoji: "💕",
-  },
+  { tag: "Pokeopia", title: "Pokemon Pokeopia — City-Building Meets Pokemon Battles", desc: "Build your dream Pokemon city, attract Pokemon residents, and defend it from rival trainers.", date: "Feb 20, 2025" },
+  { tag: "Update", title: "Pokeopia Season 2 — New Districts Added", desc: "New beach district, industrial quarter, and festival grounds added in the Season 2 content drop.", date: "Feb 18, 2025" },
+  { tag: "Event", title: "Pokeopia Valentine's Festival — Limited Pokemon", desc: "Luvdisc, Sylveon, and Gardevoir featured in the limited Valentine's event through Feb 28.", date: "Feb 14, 2025" },
 ];
 
 const LATEST_NEWS = [
-  { day: "8", month: "Mar", tag: "Winds & Waves", title: "Pokémon Winds & Waves Announced — Full Region Revealed", desc: "A brand-new region inspired by the Pacific Northwest coastline and Norse mythology." },
-  { day: "7", month: "Mar", tag: "TCG", title: "New TCG Set 'Tidal Surge' Revealed — 200+ Cards", desc: "The upcoming TCG set includes 12 new ex cards, 4 VMAX reprints, and a special golden Lugia illustration rare." },
-  { day: "6", month: "Mar", tag: "Horizons", title: "Pokémon Horizons Season 2 Episode List Leaked", desc: "A full episode list for the upcoming season has leaked, revealing the return of a fan-favorite character." },
-  { day: "5", month: "Mar", tag: "FireRed / LeafGreen", title: "FireRed & LeafGreen Remakes Reportedly in Development", desc: "Multiple credible leakers have corroborated that FRLG remakes are planned for a 2026 Switch 2 release." },
-  { day: "4", month: "Mar", tag: "Pokéopia", title: "Pokéopia x Pokémon GO Crossover Event Announced", desc: "Special GO event lets you transfer city Pokémon to Pokéopia — event runs April 1–15." },
+  { day: "8", month: "Mar", tag: "Winds & Waves", title: "Pokemon Winds & Waves Announced — Full Region Revealed", desc: "A brand-new region inspired by the Pacific Northwest coastline and Norse mythology." },
+  { day: "7", month: "Mar", tag: "TCG", title: "New TCG Set 'Tidal Surge' Revealed — 200+ Cards", desc: "The upcoming TCG set includes 12 new ex cards, 4 VMAX reprints, and a golden Lugia illustration rare." },
+  { day: "6", month: "Mar", tag: "Horizons", title: "Pokemon Horizons Season 2 Episode List Leaked", desc: "A full episode list for the upcoming season has leaked, revealing the return of a fan-favorite character." },
+  { day: "5", month: "Mar", tag: "FireRed / LeafGreen", title: "FireRed & LeafGreen Remakes Reportedly in Development", desc: "Multiple credible leakers corroborate that FRLG remakes are planned for a 2026 Switch 2 release." },
+  { day: "4", month: "Mar", tag: "Pokeopia", title: "Pokeopia x Pokemon GO Crossover Event Announced", desc: "Special GO event lets you transfer city Pokemon to Pokeopia — event runs April 1-15." },
   { day: "3", month: "Mar", tag: "Competitive", title: "VGC 2025 Spring Invitational Results — Top 8 Teams", desc: "Miraidon and Chien-Pao dominate the Top 8 at the Spring Invitational in Charlotte, NC." },
-  { day: "2", month: "Mar", tag: "Winds & Waves", title: "Winds & Waves Pre-Order Bonuses Revealed", desc: "Pre-order bonuses include a shiny Starter, a special Poké Ball set, and a digital artbook." },
+  { day: "2", month: "Mar", tag: "Winds & Waves", title: "Winds & Waves Pre-Order Bonuses Revealed", desc: "Pre-order bonuses include a shiny Starter, a special Poke Ball set, and a digital artbook." },
   { day: "1", month: "Mar", tag: "TCG", title: "Tidal Surge Pre-Release Dates Announced — April 18-21", desc: "Local game stores worldwide can now sign up to host the Tidal Surge Pre-Release event." },
 ];
 
-const POKEOPIA_QUICKLINKS = [
-  { label: "City Builder", emoji: "🏗️", href: "#" },
-  { label: "Pokémon Residents", emoji: "🏠", href: "#" },
-  { label: "Season 2", emoji: "🌟", href: "#" },
-  { label: "Leaderboard", emoji: "🏆", href: "#" },
-  { label: "Events", emoji: "🎉", href: "#" },
-  { label: "Item Shop", emoji: "🛍️", href: "#" },
-];
-
 const WW_QUICKLINKS = [
-  { label: "Reveal Trailer", emoji: "🎬", href: "#" },
-  { label: "New Pokémon", emoji: "✨", href: "#" },
-  { label: "Region Map", emoji: "🗺️", href: "#" },
-  { label: "Starters", emoji: "🌿", href: "#" },
-  { label: "Pre-Order", emoji: "🛒", href: "#" },
-  { label: "Pikachu Forms", emoji: "⚡", href: "#" },
+  { label: "Reveal Trailer", href: "/winds-waves#trailer" },
+  { label: "New Pokemon", href: "/winds-waves#pokemon" },
+  { label: "Region Map", href: "/winds-waves#region" },
+  { label: "Starters", href: "/winds-waves#starters" },
+  { label: "Pre-Order", href: "/winds-waves#preorder" },
+  { label: "Pikachu Forms", href: "/winds-waves#pikachu" },
 ];
 
-// ─── SEED-BASED RANDOM ────────────────────────────────────────
-function seededRandom(seed: number) {
-  const x = Math.sin(seed) * 10000;
-  return x - Math.floor(x);
-}
+const POKEOPIA_QUICKLINKS = [
+  { label: "City Builder", href: "/pokeopia" },
+  { label: "Pokemon Residents", href: "/pokeopia#residents" },
+  { label: "Season 2", href: "/pokeopia#season2" },
+  { label: "Leaderboard", href: "/pokeopia#leaderboard" },
+  { label: "Events", href: "/pokeopia#events" },
+  { label: "Item Shop", href: "/pokeopia#shop" },
+];
 
-function getTodaySeed() {
-  const d = new Date();
-  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-}
+// ─── SEED HELPERS ─────────────────────────────────────────────
+function seededRandom(seed: number) { const x = Math.sin(seed) * 10000; return x - Math.floor(x); }
+function getTodaySeed() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
 
-// ─── SVG ICONS ────────────────────────────────────────────────
+// ─── ICONS (SVG, no emojis) ───────────────────────────────────
 const SearchIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -214,8 +131,113 @@ const ArrowRight = () => (
   </svg>
 );
 const PlayIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="#333" stroke="none">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="#1a1a1a" stroke="none">
     <polygon points="5 3 19 12 5 21 5 3"/>
+  </svg>
+);
+const BookIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+  </svg>
+);
+const LayersIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+  </svg>
+);
+const UsersIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  </svg>
+);
+const ZapIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+  </svg>
+);
+const MapIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+  </svg>
+);
+const RulerIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21.3 8.7 8.7 21.3c-1 1-2.5 1-3.4 0l-2.6-2.6c-1-1-1-2.5 0-3.4L15.3 2.7c1-1 2.5-1 3.4 0l2.6 2.6c1 1 1 2.5 0 3.4Z"/><path d="m7.5 10.5 2 2"/><path d="m10.5 7.5 2 2"/><path d="m13.5 4.5 2 2"/><path d="m4.5 13.5 2 2"/>
+  </svg>
+);
+const SwordIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/>
+  </svg>
+);
+const ShieldIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  </svg>
+);
+const GridIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+  </svg>
+);
+const PackageIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+  </svg>
+);
+const ScaleIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="12" y1="3" x2="12" y2="21"/><path d="M3 6l9-3 9 3"/><path d="M3 6l4 8H-1"/><path d="M21 6l4 8H17"/><line x1="3" y1="21" x2="21" y2="21"/>
+  </svg>
+);
+const CheckSquareIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+  </svg>
+);
+const TvIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/>
+  </svg>
+);
+const NewspaperIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 0-1.414.586A2 2 0 0 0 4 22zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/>
+  </svg>
+);
+const CreditCardIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+  </svg>
+);
+const SunriseIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/><polyline points="8 6 12 2 16 6"/>
+  </svg>
+);
+const WavesIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+  </svg>
+);
+const CityIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>
+  </svg>
+);
+const FireIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+  </svg>
+);
+const CalendarIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+  </svg>
+);
+const DoughnutIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
   </svg>
 );
 
@@ -228,7 +250,6 @@ export default function PortalHome() {
   } | null>(null);
   const [podLoading, setPodLoading] = useState(true);
 
-  // Load favorites from localStorage
   useEffect(() => {
     try {
       const saved = localStorage.getItem("portalFavorites");
@@ -242,12 +263,9 @@ export default function PortalHome() {
   };
 
   const toggleFav = (id: string) => {
-    saveFavorites(
-      favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id]
-    );
+    saveFavorites(favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id]);
   };
 
-  // Fetch Pokémon of the Day
   const fetchPOD = useCallback(async (seed?: number) => {
     setPodLoading(true);
     const s = seed ?? getTodaySeed();
@@ -262,8 +280,7 @@ export default function PortalHome() {
         hp: data.stats[0].base_stat,
         atk: data.stats[1].base_stat,
         spd: data.stats[5].base_stat,
-        sprite: data.sprites.other["official-artwork"].front_default ||
-                data.sprites.front_default,
+        sprite: data.sprites.other["official-artwork"].front_default || data.sprites.front_default,
       });
     } catch {}
     setPodLoading(false);
@@ -271,7 +288,6 @@ export default function PortalHome() {
 
   useEffect(() => { fetchPOD(); }, [fetchPOD]);
 
-  // Forgotten Form of the Day (seed-based)
   const seed = getTodaySeed();
   const forgottenIdx = Math.floor(seededRandom(seed + 1) * FORGOTTEN_FORMS.length);
   const forgottenForm = FORGOTTEN_FORMS[forgottenIdx];
@@ -281,14 +297,14 @@ export default function PortalHome() {
       {/* ─── TOP BAR ─── */}
       <header className={styles.topBar}>
         <Link href="/" className={styles.topBarLogo}>
-          <span className={styles.topBarLogoText}>PokéPortal</span>
+          <span className={styles.topBarLogoText}>PokePortal</span>
           <span className={styles.topBarVersion}>v3</span>
         </Link>
         <div className={styles.topBarSearch}>
           <span className={styles.topBarSearchIcon}><SearchIcon /></span>
           <input
             className={styles.topBarSearchInput}
-            placeholder="Search Pokémon, news, tools..."
+            placeholder="Search Pokemon, news, tools..."
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 const val = (e.target as HTMLInputElement).value.trim();
@@ -298,32 +314,35 @@ export default function PortalHome() {
           />
         </div>
         <div className={styles.topBarActions}>
-          <Link href="/pokedex" className={styles.topBarBtn}>Pokédex</Link>
+          <Link href="/pokedex" className={styles.topBarBtn}>Pokedex</Link>
           <Link href="/tcg/sets" className={styles.topBarBtn}>TCG</Link>
           <Link href="/tools/damage" className={styles.topBarBtn}>Tools</Link>
-          <Link href="/favorites" className={styles.topBarBtn}>⭐ Favorites</Link>
+          <Link href="/favorites" className={styles.topBarBtn}>Favorites</Link>
         </div>
       </header>
 
       {/* ─── LEFT SIDEBAR ─── */}
       <aside className={styles.sidebar}>
-        {/* PINNED */}
         <div className={styles.sideSection}>
           <div className={styles.sideSectionHeader}>
             <PinIcon /> Pinned
           </div>
           {PINNED_PAGES.map((p) => (
             <Link key={p.id} href={p.href} className={styles.sideLink}>
-              <span className={styles.sideLinkIcon}>{p.icon}</span>
+              <span className={styles.sideLinkIcon}>
+                {p.id === "winds-waves" && <WavesIcon />}
+                {p.id === "donut-maker" && <DoughnutIcon />}
+                {p.id === "pokeopia" && <CityIcon />}
+                {p.id === "frlg" && <FireIcon />}
+              </span>
               <span className={styles.sideLinkText}>{p.label}</span>
-              {p.badge === "NEW" && <span className={styles.sideLinkNew}>NEW</span>}
+              <span className={styles.sideLinkNew}>NEW</span>
             </Link>
           ))}
         </div>
 
         <div className={styles.sideDivider} />
 
-        {/* FAVORITES */}
         <div className={styles.sideSection}>
           <div className={styles.sideSectionHeader}>
             <StarIcon /> Favorites
@@ -331,13 +350,15 @@ export default function PortalHome() {
           {FAVORITES_DEFAULT.map((f) => {
             const isStarred = favorites.includes(f.id);
             return (
-              <div
-                key={f.id}
-                className={styles.sideLink}
-                onClick={() => window.location.href = f.href}
-                style={{ cursor: "pointer" }}
-              >
-                <span className={styles.sideLinkIcon}>{f.icon}</span>
+              <div key={f.id} className={styles.sideLink} onClick={() => window.location.href = f.href} style={{ cursor: "pointer" }}>
+                <span className={styles.sideLinkIcon}>
+                  {f.id === "pokedex" && <BookIcon />}
+                  {f.id === "tcg" && <CreditCardIcon />}
+                  {f.id === "team-builder" && <ShieldIcon />}
+                  {f.id === "tracker" && <CheckSquareIcon />}
+                  {f.id === "damage-calc" && <SwordIcon />}
+                  {f.id === "horizons" && <TvIcon />}
+                </span>
                 <span className={styles.sideLinkText}>{f.label}</span>
                 <button
                   className={`${styles.starBtn} ${isStarred ? styles.starBtnActive : ""}`}
@@ -353,40 +374,39 @@ export default function PortalHome() {
 
         <div className={styles.sideDivider} />
 
-        {/* QUICK NAV */}
         <div className={styles.sideSection}>
           <div className={styles.sideSectionHeader}>Quick Nav</div>
           <Link href="/pokedex" className={styles.sideLink}>
-            <span className={styles.sideLinkIcon}>📖</span>
-            <span className={styles.sideLinkText}>All Pokémon</span>
+            <span className={styles.sideLinkIcon}><BookIcon /></span>
+            <span className={styles.sideLinkText}>All Pokemon</span>
             <span className={styles.sideLinkBadge}>1025</span>
           </Link>
           <Link href="/moves" className={styles.sideLink}>
-            <span className={styles.sideLinkIcon}>💫</span>
+            <span className={styles.sideLinkIcon}><ZapIcon /></span>
             <span className={styles.sideLinkText}>Moves</span>
           </Link>
           <Link href="/items" className={styles.sideLink}>
-            <span className={styles.sideLinkIcon}>🎒</span>
+            <span className={styles.sideLinkIcon}><PackageIcon /></span>
             <span className={styles.sideLinkText}>Items</span>
           </Link>
           <Link href="/abilities" className={styles.sideLink}>
-            <span className={styles.sideLinkIcon}>⚡</span>
+            <span className={styles.sideLinkIcon}><LayersIcon /></span>
             <span className={styles.sideLinkText}>Abilities</span>
           </Link>
           <Link href="/type-chart" className={styles.sideLink}>
-            <span className={styles.sideLinkIcon}>🗺️</span>
+            <span className={styles.sideLinkIcon}><GridIcon /></span>
             <span className={styles.sideLinkText}>Type Chart</span>
           </Link>
           <Link href="/size-chart" className={styles.sideLink}>
-            <span className={styles.sideLinkIcon}>📏</span>
+            <span className={styles.sideLinkIcon}><RulerIcon /></span>
             <span className={styles.sideLinkText}>Size Chart</span>
           </Link>
           <Link href="/speed-tiers" className={styles.sideLink}>
-            <span className={styles.sideLinkIcon}>🏃</span>
+            <span className={styles.sideLinkIcon}><ZapIcon /></span>
             <span className={styles.sideLinkText}>Speed Tiers</span>
           </Link>
           <Link href="/compare" className={styles.sideLink}>
-            <span className={styles.sideLinkIcon}>⚖️</span>
+            <span className={styles.sideLinkIcon}><ScaleIcon /></span>
             <span className={styles.sideLinkText}>Compare</span>
           </Link>
         </div>
@@ -395,23 +415,23 @@ export default function PortalHome() {
       {/* ─── MAIN FEED ─── */}
       <main className={styles.main}>
 
-        {/* === WINDS & WAVES === */}
+        {/* WINDS & WAVES */}
         <section className={styles.newsSection} id="winds-waves">
           <div className={styles.newsSectionHeader}>
             <div className={styles.newsSectionTitle}>
-              <span style={{ fontSize: 20 }}>🌊</span>
-              <span className={styles.newsSectionTitleText}>Pokémon Winds &amp; Waves</span>
+              <WavesIcon />
+              <span className={styles.newsSectionTitleText}>Pokemon Winds &amp; Waves</span>
               <span className={`${styles.newsSectionBadge} ${styles.badgeNew}`}>NEW</span>
             </div>
-            <a href="#winds-waves" className={styles.seeAllLink}>See all <ArrowRight /></a>
+            <Link href="/winds-waves" className={styles.seeAllLink}>See all <ArrowRight /></Link>
           </div>
 
-          {/* Featured Card — Announcement Trailer */}
+          {/* Featured trailer card */}
           <div className={styles.featuredCard}>
             <div className={styles.featuredThumb} onClick={() => setVideoOpen(true)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
+                src="https://img.youtube.com/vi/38XHXMdDegg/maxresdefault.jpg"
                 alt="Winds & Waves Announcement Trailer"
                 className={styles.featuredThumbImg}
               />
@@ -422,8 +442,8 @@ export default function PortalHome() {
             <div className={styles.featuredMeta}>
               <span className={styles.featuredMetaTag}>TRAILER</span>
               <div className={styles.featuredMetaContent}>
-                <div className={styles.featuredMetaTitle}>Official Announcement Trailer — Pokémon Winds &amp; Waves</div>
-                <div className={styles.featuredMetaDesc}>A brand-new Pokémon adventure across vast oceans and uncharted islands. Set sail, discover, and catch.</div>
+                <div className={styles.featuredMetaTitle}>Official Announcement Trailer — Pokemon Winds &amp; Waves</div>
+                <div className={styles.featuredMetaDesc}>A brand-new Pokemon adventure across vast oceans and uncharted islands. Set sail, discover, and catch.</div>
                 <div className={styles.featuredMetaDate}>March 8, 2025</div>
               </div>
             </div>
@@ -432,17 +452,13 @@ export default function PortalHome() {
           {/* Quick links */}
           <div className={styles.quickLinks}>
             {WW_QUICKLINKS.map((l) => (
-              <a key={l.label} href={l.href} className={styles.quickLink}>
-                {l.emoji} {l.label}
-              </a>
+              <Link key={l.label} href={l.href} className={styles.quickLink}>{l.label}</Link>
             ))}
           </div>
 
-          {/* Special Pikachu Forms */}
+          {/* Pikachu forms */}
           <div style={{ marginBottom: 12 }}>
-            <div style={{ fontSize: 12, color: "#7a8aa0", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10, fontFamily: "var(--font-display)" }}>
-              Special Pikachu Forms
-            </div>
+            <div className={styles.subSectionLabel}>Special Pikachu Forms</div>
             <div className={styles.formStrip}>
               {PIKACHU_FORMS.map((f) => (
                 <div key={f.name} className={styles.formCard}>
@@ -456,85 +472,82 @@ export default function PortalHome() {
 
           {/* Characters */}
           <div style={{ marginBottom: 16 }}>
-            <div style={{ fontSize: 12, color: "#7a8aa0", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10, fontFamily: "var(--font-display)" }}>
-              Characters
-            </div>
+            <div className={styles.subSectionLabel}>Characters</div>
             <div className={styles.charStrip}>
               {WW_CHARACTERS.map((c) => (
                 <div key={c.name} className={styles.charCard}>
-                  <div className={styles.charAvatar} style={{ display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, background: "#131c2e" }}>
-                    {c.emoji}
+                  <div className={styles.charAvatarPlaceholder}>
+                    <UsersIcon />
                   </div>
-                  <div className={styles.charName}>{c.name}<br /><span style={{ color: "#4a5568", fontSize: 10 }}>{c.desc}</span></div>
+                  <div className={styles.charName}>{c.name}</div>
+                  <div className={styles.charRole}>{c.role}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Related News Grid */}
-          <div style={{ fontSize: 12, color: "#7a8aa0", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 10, fontFamily: "var(--font-display)" }}>
-            Related Articles
-          </div>
+          {/* Related articles */}
+          <div className={styles.subSectionLabel}>Related Articles</div>
           <div className={styles.newsGrid}>
-            {WW_NEWS.slice(1).map((n) => (
-              <div key={n.title} className={styles.newsCard}>
-                <div className={styles.newsCardThumbPlaceholder}>{n.emoji}</div>
+            {WW_NEWS.map((n) => (
+              <Link key={n.title} href="/winds-waves" className={styles.newsCard}>
+                <div className={styles.newsCardThumbPlaceholder}>
+                  <WavesIcon />
+                </div>
                 <div className={styles.newsCardBody}>
                   <div className={styles.newsCardTag}>{n.tag}</div>
                   <div className={styles.newsCardTitle}>{n.title}</div>
                   <div className={styles.newsCardDesc}>{n.desc}</div>
                   <div className={styles.newsCardDate}>{n.date}</div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
 
-        {/* === POKÉOPIA === */}
+        {/* POKEOPIA */}
         <section className={styles.newsSection} id="pokeopia">
           <div className={styles.newsSectionHeader}>
             <div className={styles.newsSectionTitle}>
-              <span style={{ fontSize: 20 }}>🏙️</span>
-              <span className={styles.newsSectionTitleText}>Pokémon Pokéopia</span>
+              <CityIcon />
+              <span className={styles.newsSectionTitleText}>Pokemon Pokeopia</span>
               <span className={`${styles.newsSectionBadge} ${styles.badgeLive}`}>LIVE</span>
             </div>
-            <a href="#pokeopia" className={styles.seeAllLink}>See all <ArrowRight /></a>
+            <Link href="/pokeopia" className={styles.seeAllLink}>See all <ArrowRight /></Link>
           </div>
 
-          {/* Quick links */}
           <div className={styles.quickLinks}>
             {POKEOPIA_QUICKLINKS.map((l) => (
-              <a key={l.label} href={l.href} className={styles.quickLink}>
-                {l.emoji} {l.label}
-              </a>
+              <Link key={l.label} href={l.href} className={styles.quickLink}>{l.label}</Link>
             ))}
           </div>
 
           <div className={styles.newsGrid}>
             {POKEOPIA_NEWS.map((n) => (
-              <div key={n.title} className={styles.newsCard}>
-                <div className={styles.newsCardThumbPlaceholder}>{n.emoji}</div>
+              <Link key={n.title} href="/pokeopia" className={styles.newsCard}>
+                <div className={styles.newsCardThumbPlaceholder}>
+                  <CityIcon />
+                </div>
                 <div className={styles.newsCardBody}>
                   <div className={styles.newsCardTag}>{n.tag}</div>
                   <div className={styles.newsCardTitle}>{n.title}</div>
                   <div className={styles.newsCardDesc}>{n.desc}</div>
                   <div className={styles.newsCardDate}>{n.date}</div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>
 
-        {/* === LATEST NEWS === */}
+        {/* LATEST NEWS */}
         <section className={styles.newsSection}>
           <div className={styles.newsSectionHeader}>
             <div className={styles.newsSectionTitle}>
-              <span style={{ fontSize: 20 }}>📰</span>
+              <NewspaperIcon />
               <span className={styles.newsSectionTitleText}>Latest News</span>
             </div>
-            <a href="#latest" className={styles.seeAllLink}>Archive <ArrowRight /></a>
+            <Link href="/news" className={styles.seeAllLink}>Archive <ArrowRight /></Link>
           </div>
-
           <div className={styles.latestNewsList}>
             {LATEST_NEWS.map((n, i) => (
               <div key={i} className={styles.latestNewsItem}>
@@ -552,17 +565,16 @@ export default function PortalHome() {
             ))}
           </div>
         </section>
-
       </main>
 
       {/* ─── RIGHT PANEL ─── */}
       <aside className={styles.rightPanel}>
 
-        {/* Pokémon of the Day */}
+        {/* Pokemon of the Day */}
         <div className={styles.widget}>
           <div className={styles.widgetHeader}>
-            <span className={styles.widgetTitle}>⚡ Pokémon of the Day</span>
-            <button className={styles.widgetRefresh} onClick={() => fetchPOD(Math.random() * 999999 | 0)} title="New Pokémon">
+            <span className={styles.widgetTitle}>Pokemon of the Day</span>
+            <button className={styles.widgetRefresh} onClick={() => fetchPOD(Math.random() * 999999 | 0)} title="New Pokemon">
               <RefreshIcon />
             </button>
           </div>
@@ -581,32 +593,15 @@ export default function PortalHome() {
                 <div className={styles.podNumber}>#{String(pod.id).padStart(4, "0")}</div>
                 <div className={styles.podTypes}>
                   {pod.types.map((t) => (
-                    <span
-                      key={t}
-                      className={styles.typeBadge}
-                      style={{ background: TYPE_COLORS[t] ?? "#888", color: "#fff" }}
-                    >
-                      {t}
-                    </span>
+                    <span key={t} className={styles.typeBadge} style={{ background: TYPE_COLORS[t] ?? "#888", color: "#fff" }}>{t}</span>
                   ))}
                 </div>
                 <div className={styles.podStats}>
-                  <div className={styles.podStat}>
-                    <div className={styles.podStatVal}>{pod.hp}</div>
-                    <div className={styles.podStatLabel}>HP</div>
-                  </div>
-                  <div className={styles.podStat}>
-                    <div className={styles.podStatVal}>{pod.atk}</div>
-                    <div className={styles.podStatLabel}>ATK</div>
-                  </div>
-                  <div className={styles.podStat}>
-                    <div className={styles.podStatVal}>{pod.spd}</div>
-                    <div className={styles.podStatLabel}>SPD</div>
-                  </div>
+                  <div className={styles.podStat}><div className={styles.podStatVal}>{pod.hp}</div><div className={styles.podStatLabel}>HP</div></div>
+                  <div className={styles.podStat}><div className={styles.podStatVal}>{pod.atk}</div><div className={styles.podStatLabel}>ATK</div></div>
+                  <div className={styles.podStat}><div className={styles.podStatVal}>{pod.spd}</div><div className={styles.podStatLabel}>SPD</div></div>
                 </div>
-                <Link href={`/pokemon/${pod.id}`} className={styles.podViewBtn}>
-                  View in Pokédex →
-                </Link>
+                <Link href={`/pokemon/${pod.id}`} className={styles.podViewBtn}>View in Pokedex</Link>
               </>
             ) : (
               <div style={{ textAlign: "center", color: "#7a8aa0", fontSize: 13 }}>Failed to load</div>
@@ -614,10 +609,10 @@ export default function PortalHome() {
           </div>
         </div>
 
-        {/* Forgotten Form of the Day */}
+        {/* Forgotten Form */}
         <div className={styles.widget}>
           <div className={styles.widgetHeader}>
-            <span className={styles.widgetTitle}>🌀 Forgotten Form</span>
+            <span className={styles.widgetTitle}>Forgotten Form of the Day</span>
           </div>
           <div className={styles.widgetBody}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -625,48 +620,36 @@ export default function PortalHome() {
             <div className={styles.forgottenFormName}>{forgottenForm.name}</div>
             <div className={styles.forgottenFormGame}>{forgottenForm.game}</div>
             <div className={styles.forgottenFormDesc}>{forgottenForm.desc}</div>
-            <Link href={`/pokemon/${forgottenForm.id}`} className={styles.podViewBtn}>
-              View Pokémon →
-            </Link>
+            <Link href={`/pokemon/${forgottenForm.id}`} className={styles.podViewBtn}>View Pokemon</Link>
           </div>
         </div>
 
         {/* Card of the Day */}
         <div className={styles.widget}>
           <div className={styles.widgetHeader}>
-            <span className={styles.widgetTitle}>🃏 Card of the Day</span>
+            <span className={styles.widgetTitle}>Card of the Day</span>
           </div>
           <div className={styles.widgetBody}>
             <div className={styles.codCard}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://images.pokemontcg.io/sv1/1.png"
-                alt="Card of the Day"
-                className={styles.codCardImg}
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = "none";
-                }}
-              />
+              <img src="https://images.pokemontcg.io/sv1/1.png" alt="Card of the Day" className={styles.codCardImg} />
             </div>
             <div className={styles.codCardName}>Venusaur ex</div>
-            <div className={styles.codCardSet}>Scarlet &amp; Violet · #001/198</div>
-            <Link href="/tcg/sets" className={styles.podViewBtn}>
-              Browse TCG Sets →
-            </Link>
+            <div className={styles.codCardSet}>Scarlet &amp; Violet #001/198</div>
+            <Link href="/tcg/sets" className={styles.podViewBtn}>Browse TCG Sets</Link>
           </div>
         </div>
-
       </aside>
 
-      {/* ─── VIDEO MODAL ─── */}
+      {/* VIDEO MODAL */}
       {videoOpen && (
         <div className={styles.videoModal} onClick={() => setVideoOpen(false)}>
           <div className={styles.videoModalInner} onClick={(e) => e.stopPropagation()}>
-            <button className={styles.videoModalClose} onClick={() => setVideoOpen(false)}>✕</button>
+            <button className={styles.videoModalClose} onClick={() => setVideoOpen(false)}>Close</button>
             <iframe
               className={styles.videoIframe}
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
-              title="Pokémon Winds & Waves — Official Announcement Trailer"
+              src="https://www.youtube.com/embed/38XHXMdDegg?autoplay=1"
+              title="Pokemon Winds & Waves — Official Announcement Trailer"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
