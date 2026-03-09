@@ -1,0 +1,59 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media (max-width: 480px) { .statsGrid { grid-template-columns: 1fr; } }
+
+.statBox {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(167,139,250,0.2);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+.statValue {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #a78bfa;
+  margin-bottom: 4px;
+}
+.statLabel {
+  font-size: 0.78rem;
+  color: #7a8aa0;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+}
+
+.chainTable { display: flex; flex-direction: column; gap: 8px; }
+.chainRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 8px;
+  border: 1px solid rgba(79,195,247,0.1);
+}
+.chainLabel { flex: 1; color: #e2e8f0; font-size: 0.9rem; font-family: var(--font-body, 'DM Sans', sans-serif); }
+.chainOdds { color: #4fc3f7; font-weight: 600; font-family: var(--font-display, 'Rajdhani', sans-serif); font-size: 1rem; }
+.chainPct { color: #7a8aa0; font-size: 0.82rem; min-width: 60px; text-align: right; }
+
+.progressLabel {
+  font-size: 0.9rem; color: #e2e8f0; margin-bottom: 8px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+}
+.progressBar {
+  height: 16px; background: rgba(0,0,0,0.4);
+  border-radius: 8px; overflow: hidden;
+  border: 1px solid rgba(79,195,247,0.15);
+}
+.progressFill {
+  height: 100%; border-radius: 8px;
+  transition: width 0.3s ease, background 0.3s ease;
+  min-width: 4px;
+}
+.progressHint {
+  margin-top: 8px; font-size: 0.82rem; color: #7a8aa0;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+}

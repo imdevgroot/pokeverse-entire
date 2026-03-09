@@ -1,0 +1,78 @@
+.statsTable { display: flex; flex-direction: column; gap: 2px; }
+.statsHeader {
+  display: grid; grid-template-columns: 80px 1fr 1fr;
+  gap: 8px; padding: 6px 8px;
+  font-size: 0.75rem; font-weight: 700; color: #7a8aa0;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.statsRow {
+  display: grid; grid-template-columns: 80px 1fr 1fr;
+  gap: 8px; align-items: center; padding: 4px 8px;
+  border-radius: 6px;
+}
+.statsRow:hover { background: rgba(79,195,247,0.04); }
+.statName {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 0.9rem; font-weight: 700; color: #e2e8f0;
+}
+.statInput {
+  padding: 8px 10px;
+  background: #080b12;
+  border: 1px solid rgba(79,195,247,0.2);
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+.statInput:focus { border-color: rgba(79,195,247,0.5); }
+
+.naturesGrid { display: flex; flex-direction: column; gap: 2px; max-height: 400px; overflow-y: auto; }
+.naturesHeader {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px; padding: 6px 12px;
+  font-size: 0.72rem; font-weight: 700; color: #7a8aa0;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  position: sticky; top: 0; background: #0d1320;
+}
+.natureRow {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px; padding: 8px 12px; border-radius: 6px;
+  transition: background 0.15s;
+}
+.natureRow:hover { background: rgba(79,195,247,0.05); }
+.natureRow.neutral {
+  background: rgba(255,255,255,0.03);
+}
+.natureRow.recommended {
+  background: rgba(79,195,247,0.1);
+  border: 1px solid rgba(79,195,247,0.25);
+}
+.natureName {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 0.95rem; font-weight: 700; color: #e2e8f0;
+}
+.plusStat { font-size: 0.85rem; font-weight: 600; }
+.minusStat { font-size: 0.85rem; font-weight: 600; }
+
+.evGrid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 480px) { .evGrid { grid-template-columns: repeat(2, 1fr); } }
+.evBox {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(79,195,247,0.15);
+  border-radius: 8px; padding: 12px; text-align: center;
+}
+.evStat {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 0.85rem; font-weight: 700; color: #7a8aa0; margin-bottom: 4px;
+}
+.evValue {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 1.1rem; font-weight: 700; color: #4fc3f7;
+}
+.evActual { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }

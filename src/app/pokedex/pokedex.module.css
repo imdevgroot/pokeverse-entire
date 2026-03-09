@@ -1,0 +1,646 @@
+/* ── Page wrapper — full viewport ── */
+.page {
+  min-height: 100vh;
+  background: #05071a;
+}
+
+/* ── Red top bar — full width ── */
+.topBar {
+  height: 68px;
+  border-radius: 0;
+  background: linear-gradient(135deg, #d90000, #ff1a1a 40%, #c00000);
+  box-shadow: 0 4px 20px rgba(200, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.topBarLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dotRed {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff3366;
+  box-shadow: 0 0 8px #ff3366;
+}
+
+.dotYellow {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffd700;
+  box-shadow: 0 0 6px #ffd700;
+}
+
+.dotGreen {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00e676;
+  box-shadow: 0 0 6px #00e676;
+}
+
+.divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 4px;
+}
+
+.pokeballSvg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.topBarTitle {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-weight: 700;
+  font-size: 24px;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.toolsBtn {
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 6px 18px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-height: 36px;
+}
+
+.toolsBtn:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* ── Blue accent line — full width ── */
+.accentLine {
+  height: 3px;
+  background: #4fc3f7;
+}
+
+/* ── Content area — full width dark bg ── */
+.content {
+  background: #0d1117;
+  min-height: calc(100vh - 68px - 3px);
+  padding: 20px 0;
+}
+
+/* ── Inner content wrapper — max-width centered ── */
+.innerWrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Search bar ── */
+.searchWrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7a8aa0;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 52px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  color: #e8edf5;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 15px;
+  padding: 0 16px 0 46px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.searchInput::placeholder {
+  color: #4a5a6a;
+}
+
+.searchInput:focus {
+  border-color: #4fc3f7;
+  box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.12);
+}
+
+/* ── Quick buttons ── */
+.quickBtns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.quickBtn {
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quickBtn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.btnAbilities {
+  background: linear-gradient(135deg, #7b2ff7, #9b4dff);
+}
+
+.btnMoves {
+  background: linear-gradient(135deg, #1a56ff, #3d6bff);
+}
+
+.btnItems {
+  background: linear-gradient(135deg, #e06b00, #ff8c00);
+}
+
+.btnFavorites {
+  background: linear-gradient(135deg, #c0006a, #e8007a);
+}
+
+/* ── Gen pills ── */
+.genPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.genPill {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 20px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #7a8aa0;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  min-height: 34px;
+}
+
+.genPill:hover {
+  border-color: #4fc3f7;
+  color: #4fc3f7;
+}
+
+/* Active gen pill — solid filled, clearly selected */
+.genPillActive {
+  background: #4fc3f7 !important;
+  border-color: #4fc3f7 !important;
+  color: #05071a !important;
+  font-weight: 700 !important;
+}
+
+/* Active type filter pill */
+.typeFilterPillActive {
+  font-weight: 700 !important;
+  color: #05071a !important;
+}
+
+/* ── Type filter pills ── */
+.typePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.typeFilterPill {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: #7a8aa0;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-transform: capitalize;
+  white-space: nowrap;
+  min-height: 28px;
+}
+
+.typeFilterPill:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.typeFilterPillActive {
+  font-weight: 700;
+}
+
+/* ── Count label ── */
+.countLabel {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 13px;
+  color: #6a7a8a;
+  margin-bottom: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ── Card Grid ── */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 1199px) {
+  .cardGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .cardGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── Card ── */
+.card {
+  background: #0c1220;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 14px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  animation: cardEntrance 0.35s ease both;
+}
+
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Card top row ── */
+.cardTopRow {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.cardTopLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.cardNumber {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-weight: 600;
+  font-size: 11px;
+  color: #4a6080;
+  line-height: 1;
+}
+
+.tierBadge {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-weight: 700;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  border: 1px solid;
+  line-height: 1.6;
+}
+
+.cardTopRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardIconBtn {
+  background: transparent;
+  border: none;
+  color: #3a5060;
+  cursor: pointer;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: color 0.15s;
+  line-height: 1;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.cardIconBtn:hover {
+  color: #7a9ab0;
+}
+
+.cardIconBtnFav {
+  color: #e8007a;
+}
+
+.cardIconBtnFav:hover {
+  color: #ff40a0;
+}
+
+/* ── Card sprite ── */
+.cardSprite {
+  width: 108px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0 8px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+.cardSprite img {
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.6));
+  transition: transform 0.2s ease;
+}
+
+.card:hover .cardSprite img {
+  transform: scale(1.08) translateY(-2px);
+}
+
+/* ── Card name ── */
+.cardName {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-weight: 700;
+  font-size: 15px;
+  color: #dde6f0;
+  text-transform: capitalize;
+  margin-bottom: 7px;
+  line-height: 1.2;
+  word-break: break-word;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Card types ── */
+.cardTypes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.typePill {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-weight: 700;
+  font-size: 10px;
+  color: #fff;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+
+/* ── BST hover label ── */
+.cardBst {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-weight: 600;
+  font-size: 11px;
+  color: #00e676;
+  margin-top: 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  height: 16px;
+}
+
+.cardBstVisible {
+  opacity: 1;
+}
+
+/* ── Load more ── */
+.loadMoreWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.loadMoreBtn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: #7a8aa0;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 28px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.loadMoreBtn:hover {
+  border-color: #4fc3f7;
+  color: #4fc3f7;
+}
+
+.loadMoreBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ── Load more spinner ── */
+.loadMoreSpinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(79,195,247,0.3);
+  border-top-color: #4fc3f7;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Loading/empty state ── */
+.listLoading {
+  color: rgba(255, 255, 255, 0.2);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  text-align: center;
+  padding: 60px 0;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+/* ── Empty state with Pokéball ── */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 0;
+  gap: 16px;
+}
+
+.emptyBall {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #cc0000 50%, #fff 50%);
+  border: 3px solid #2a3a4a;
+  position: relative;
+  opacity: 0.35;
+}
+
+.emptyBall::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  border: 3px solid #2a3a4a;
+}
+
+.emptyBall::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1.5px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #2a3a4a;
+}
+
+.emptyText {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 15px;
+  color: #4a5a6a;
+  font-weight: 500;
+}
+
+.emptySubText {
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 12px;
+  color: #2a3a4a;
+}
+
+/* ── Skeleton loading cards ── */
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.skeletonCard {
+  height: 200px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #0d1525 25%, #131d2e 50%, #0d1525 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .innerWrap {
+    padding: 0 12px;
+  }
+
+  .quickBtns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .genPills {
+    gap: 6px;
+  }
+
+  .genPill {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .cardGrid {
+    gap: 8px;
+  }
+
+  .card {
+    padding: 8px 6px 10px;
+  }
+
+  .cardSprite {
+    width: 64px;
+    height: 64px;
+  }
+
+  .cardSprite img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .cardName {
+    font-size: 14px;
+  }
+}

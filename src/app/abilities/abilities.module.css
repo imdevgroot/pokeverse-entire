@@ -1,0 +1,189 @@
+.page {
+  min-height: 100vh;
+  background: #080b12;
+}
+
+.topBar {
+  height: 68px;
+  background: linear-gradient(135deg, #d90000, #ff1a1a 40%, #c00000);
+  box-shadow: 0 4px 20px rgba(200,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.topBarLeft { display: flex; align-items: center; gap: 10px; }
+.dots { display: flex; align-items: center; gap: 6px; }
+.dotRed { width: 14px; height: 14px; border-radius: 50%; background: #ff3366; box-shadow: 0 0 8px #ff3366; }
+.dotYellow { width: 10px; height: 10px; border-radius: 50%; background: #ffd700; box-shadow: 0 0 6px #ffd700; }
+.dotGreen { width: 10px; height: 10px; border-radius: 50%; background: #00e676; box-shadow: 0 0 6px #00e676; }
+.divider { width: 1px; height: 32px; background: rgba(255,255,255,0.2); margin: 0 4px; }
+.topBarTitle {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 1.1rem; font-weight: 700; color: #fff; letter-spacing: 0.04em;
+}
+.topBarLink {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  transition: color 0.2s;
+}
+.topBarLink:hover { color: #fff; }
+
+.accentLine {
+  height: 3px;
+  background: linear-gradient(90deg, #4fc3f7, #0288d1, #01579b);
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.header { margin-bottom: 24px; }
+.title {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 2rem; font-weight: 700; color: #fff; margin: 0 0 4px;
+}
+.subtitle { color: #7a8aa0; font-size: 0.9rem; margin: 0; }
+
+.searchWrap {
+  position: relative;
+  margin-bottom: 16px;
+}
+.searchIcon {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.searchInput {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  background: #0d1320;
+  border: 1px solid rgba(79,195,247,0.2);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+.searchInput:focus { border-color: rgba(79,195,247,0.5); }
+
+.countLabel { color: #7a8aa0; font-size: 0.85rem; margin-bottom: 16px; }
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 640px) { .cardGrid { grid-template-columns: 1fr; } }
+
+.loadingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.skeletonCard {
+  height: 80px;
+  background: #0d1320;
+  border-radius: 10px;
+  animation: pulse 1.5s ease infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+
+.abilityCard {
+  background: #0d1320;
+  border: 1px solid rgba(79,195,247,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.abilityCard:hover { border-color: rgba(79,195,247,0.3); }
+.abilityCard.expanded { border-color: rgba(79,195,247,0.4); }
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 16px;
+  cursor: pointer;
+  gap: 12px;
+}
+.cardMain { flex: 1; min-width: 0; }
+.abilityName {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  display: block;
+  margin-bottom: 4px;
+}
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.hiddenBadge {
+  font-size: 0.7rem; padding: 2px 8px; border-radius: 4px;
+  background: rgba(168,85,247,0.2); color: #c084fc; border: 1px solid rgba(168,85,247,0.3);
+}
+.regularBadge {
+  font-size: 0.7rem; padding: 2px 8px; border-radius: 4px;
+  background: rgba(79,195,247,0.15); color: #4fc3f7; border: 1px solid rgba(79,195,247,0.25);
+}
+.shortEffect {
+  font-size: 0.82rem; color: #7a8aa0; margin: 4px 0 0;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  line-height: 1.5;
+}
+.shortEffectPlaceholder { font-size: 0.8rem; color: #4a5568; }
+.chevron { color: #4a5568; font-size: 0.75rem; flex-shrink: 0; margin-top: 2px; }
+
+.cardBody {
+  padding: 0 16px 16px;
+  border-top: 1px solid rgba(79,195,247,0.1);
+}
+.effectText {
+  color: #94a3b8; font-size: 0.85rem; margin: 12px 0 8px;
+  font-family: var(--font-body, 'DM Sans', sans-serif); line-height: 1.6;
+}
+.fullEffectText {
+  color: #7a8aa0; font-size: 0.8rem; margin: 0 0 12px;
+  font-family: var(--font-body, 'DM Sans', sans-serif); line-height: 1.6;
+}
+.pokemonSection { margin-top: 12px; }
+.pokemonSectionTitle {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 0.95rem; font-weight: 700; color: #e2e8f0; margin: 0 0 10px;
+}
+.pokemonGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pokemonEntry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.15s;
+  width: 72px;
+}
+.pokemonEntry:hover { background: rgba(79,195,247,0.08); border-color: rgba(79,195,247,0.2); }
+.pokemonEntryName {
+  font-size: 0.65rem; color: #94a3b8; text-transform: capitalize;
+  text-align: center; line-height: 1.2;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+}
+.hiddenTag {
+  font-size: 0.6rem; padding: 1px 4px; border-radius: 3px;
+  background: rgba(168,85,247,0.2); color: #c084fc;
+}
+.moreText { color: #4a5568; font-size: 0.8rem; margin-top: 8px; }
