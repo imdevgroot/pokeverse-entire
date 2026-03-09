@@ -431,7 +431,7 @@ export default function PortalHome() {
             <div className={styles.featuredThumb} onClick={() => setVideoOpen(true)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://img.youtube.com/vi/38XHXMdDegg/maxresdefault.jpg"
+                src="https://windswaves.pokemon.com/_images/feb_27_2026/trailer_thumbnail.png"
                 alt="Winds & Waves Announcement Trailer"
                 className={styles.featuredThumbImg}
               />
