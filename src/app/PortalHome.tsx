@@ -77,14 +77,14 @@ const POKEOPIA_NEWS = [
 ];
 
 const LATEST_NEWS = [
-  { day: "8", month: "Mar", tag: "Winds & Waves", title: "Pokemon Winds & Waves Announced — Full Region Revealed", desc: "A brand-new region inspired by the Pacific Northwest coastline and Norse mythology." },
-  { day: "7", month: "Mar", tag: "TCG", title: "New TCG Set 'Tidal Surge' Revealed — 200+ Cards", desc: "The upcoming TCG set includes 12 new ex cards, 4 VMAX reprints, and a golden Lugia illustration rare." },
-  { day: "6", month: "Mar", tag: "Horizons", title: "Pokemon Horizons Season 2 Episode List Leaked", desc: "A full episode list for the upcoming season has leaked, revealing the return of a fan-favorite character." },
-  { day: "5", month: "Mar", tag: "FireRed / LeafGreen", title: "FireRed & LeafGreen Remakes Reportedly in Development", desc: "Multiple credible leakers corroborate that FRLG remakes are planned for a 2026 Switch 2 release." },
-  { day: "4", month: "Mar", tag: "Pokeopia", title: "Pokeopia x Pokemon GO Crossover Event Announced", desc: "Special GO event lets you transfer city Pokemon to Pokeopia — event runs April 1-15." },
-  { day: "3", month: "Mar", tag: "Competitive", title: "VGC 2025 Spring Invitational Results — Top 8 Teams", desc: "Miraidon and Chien-Pao dominate the Top 8 at the Spring Invitational in Charlotte, NC." },
-  { day: "2", month: "Mar", tag: "Winds & Waves", title: "Winds & Waves Pre-Order Bonuses Revealed", desc: "Pre-order bonuses include a shiny Starter, a special Poke Ball set, and a digital artbook." },
-  { day: "1", month: "Mar", tag: "TCG", title: "Tidal Surge Pre-Release Dates Announced — April 18-21", desc: "Local game stores worldwide can now sign up to host the Tidal Surge Pre-Release event." },
+  { day: "27", month: "Feb", tag: "Winds & Waves", title: "Pokemon Winds & Waves Officially Announced", desc: "The 10th generation of Pokemon is here — two versions, new starters, and a 2027 release on Switch 2.", slug: "winds-waves-announced" },
+  { day: "7", month: "Mar", tag: "TCG", title: "New TCG Set 'Tidal Surge' Revealed — 200+ Cards", desc: "12 new ex cards, 4 VMAX reprints, and a golden Lugia illustration rare confirmed.", slug: "tidal-surge-tcg-revealed" },
+  { day: "6", month: "Mar", tag: "Horizons", title: "Pokemon Horizons Season 2 Episode List Leaked", desc: "A full episode list has leaked, hinting at the return of a fan-favorite character.", slug: "horizons-season-2-leaked" },
+  { day: "27", month: "Feb", tag: "FireRed / LeafGreen", title: "FireRed & LeafGreen Available Now on Nintendo Switch", desc: "The classic Kanto remakes launched on Nintendo eShop on Pokemon Day as a surprise reveal.", slug: "firered-leafgreen-switch-release" },
+  { day: "4", month: "Mar", tag: "Pokeopia", title: "Pokeopia x Pokemon GO Crossover Event Announced", desc: "Special GO event lets you transfer city Pokemon to Pokeopia — event runs April 1-15.", slug: "pokeopia-go-crossover" },
+  { day: "3", month: "Mar", tag: "Competitive", title: "VGC 2026 Spring Invitational Results — Top 8 Teams", desc: "Miraidon and Chien-Pao dominate the Top 8 at the Spring Invitational in Charlotte, NC.", slug: "vgc-2026-spring-invitational" },
+  { day: "2", month: "Mar", tag: "Winds & Waves", title: "Winds & Waves Pre-Order Bonuses Revealed", desc: "Pre-order bonuses include a shiny Starter, a special Poke Ball set, and a digital artbook.", slug: "winds-waves-preorder-bonuses" },
+  { day: "1", month: "Mar", tag: "TCG", title: "Tidal Surge Pre-Release Dates Announced — April 18-21", desc: "Local game stores worldwide can now sign up to host the Tidal Surge Pre-Release event.", slug: "tidal-surge-prerelease-dates" },
 ];
 
 const WW_QUICKLINKS = [
@@ -333,7 +333,7 @@ export default function PortalHome() {
             <PinIcon /> Pinned
           </div>
           {PINNED_PAGES.map((p) => (
-            <Link key={p.id} href={p.href} className={styles.sideLink}>
+            <Link key={p.id} href={p.href} className={`${styles.sideLink} ${p.id === "winds-waves" ? styles.sideLinkWW : p.id === "pokeopia" ? styles.sideLinkPO : p.id === "frlg" ? styles.sideLinkFRLG : ""}`}>
               <span className={styles.sideLinkIcon}>
                 {p.id === "winds-waves" && <WavesIcon />}
                 {p.id === "donut-maker" && <DoughnutIcon />}
@@ -449,7 +449,9 @@ export default function PortalHome() {
         <section className={styles.newsSection} id="winds-waves">
           <div className={styles.newsSectionHeader}>
             <div className={styles.newsSectionTitle}>
-              <WavesIcon />
+              <div className={styles.newsSectionTitleIcon} style={{ background: "rgba(96,165,250,0.15)" }}>
+                <WavesIcon />
+              </div>
               <span className={styles.newsSectionTitleText}>Pokemon Winds &amp; Waves</span>
               <span className={`${styles.newsSectionBadge} ${styles.badgeNew}`}>NEW</span>
             </div>
@@ -513,7 +515,9 @@ export default function PortalHome() {
         <section className={styles.newsSection} id="pokeopia">
           <div className={styles.newsSectionHeader}>
             <div className={styles.newsSectionTitle}>
-              <CityIcon />
+              <div className={styles.newsSectionTitleIcon} style={{ background: "rgba(167,139,250,0.15)" }}>
+                <CityIcon />
+              </div>
               <span className={styles.newsSectionTitleText}>Pokemon Pokeopia</span>
               <span className={`${styles.newsSectionBadge} ${styles.badgeLive}`}>LIVE</span>
             </div>
@@ -545,14 +549,16 @@ export default function PortalHome() {
         <section className={styles.newsSection}>
           <div className={styles.newsSectionHeader}>
             <div className={styles.newsSectionTitle}>
-              <NewspaperIcon />
+              <div className={styles.newsSectionTitleIcon} style={{ background: "rgba(124,106,255,0.12)" }}>
+                <NewspaperIcon />
+              </div>
               <span className={styles.newsSectionTitleText}>Latest News</span>
             </div>
-            <Link href="/news" className={styles.seeAllLink}>Archive <ArrowRight /></Link>
+            <Link href="/news" className={styles.seeAllLink}>All News <ArrowRight /></Link>
           </div>
           <div className={styles.latestNewsList}>
             {LATEST_NEWS.map((n, i) => (
-              <div key={i} className={styles.latestNewsItem}>
+              <Link key={i} href={`/news/${n.slug}`} className={styles.latestNewsItem} style={{ textDecoration: "none" }}>
                 <div className={styles.latestNewsDate}>
                   <div className={styles.latestNewsDateDay}>{n.day}</div>
                   <div className={styles.latestNewsDateMonth}>{n.month}</div>
@@ -563,7 +569,7 @@ export default function PortalHome() {
                   <div className={styles.latestNewsTitle}>{n.title}</div>
                   <div className={styles.latestNewsDesc}>{n.desc}</div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </section>

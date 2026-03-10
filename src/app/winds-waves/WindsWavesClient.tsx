@@ -51,7 +51,6 @@ const STARTERS = [
 
 const GAMEPLAY_SCREENSHOTS = Array.from({ length: 12 }, (_, i) => `${BASE}/p03_${String(i + 1).padStart(2, "0")}.png`);
 const CHARACTER_GALLERY = [`${BASE}/p04_01.png`, `${BASE}/p04_02.png`];
-const PIKACHU_GALLERY = [`${BASE}/p06_01.png`, `${BASE}/p06_02.png`, `${BASE}/p06_04.png`, `${BASE}/p06_06.png`, `${BASE}/p06_08.png`];
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
@@ -304,12 +303,6 @@ export default function WindsWavesClient() {
               <img src={`${BASE}/pikachu_2.png`} alt="Ms. Wavychu" className={styles.pikachuImg} />
               <div className={styles.pikachuName}>Ms. Wavychu</div>
             </div>
-          </div>
-          <div className={styles.pikachuGallery}>
-            {PIKACHU_GALLERY.map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={src} alt={`Pikachu screenshot ${i + 1}`} className={styles.pikachuGalleryImg} />
-            ))}
           </div>
           <div className={styles.pikachuNotice}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
