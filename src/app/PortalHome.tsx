@@ -30,14 +30,17 @@ const FAVORITES_DEFAULT = [
   { id: "horizons", label: "Pokemon Horizons", href: "/horizons" },
 ];
 
+const ART = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
+
 const FORGOTTEN_FORMS = [
-  { id: 720, name: "Hoopa Unbound", game: "Omega Ruby & Alpha Sapphire", desc: "Hoopa Unbound was obtainable only by using the Prison Bottle — a limited in-game item distributed via event.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/720-unbound.png" },
-  { id: 647, name: "Keldeo Resolute Form", game: "Black 2 & White 2", desc: "Transforms only after learning Secret Sword, available through a now-expired event.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/647-resolute.png" },
-  { id: 746, name: "Wishiwashi School Form", game: "Sun & Moon", desc: "A single, weak fish that becomes a massive school at level 20+. Often overlooked in competitive play.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/746-school.png" },
-  { id: 710, name: "Pumpkaboo Super Size", game: "X & Y", desc: "One of four size variants. Super Size has the highest HP but slowest Speed.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/710-super.png" },
-  { id: 745, name: "Lycanroc Dusk Form", game: "Ultra Sun & Ultra Moon", desc: "Evolve Rockruff with Own Tempo during the evening — a form many players missed entirely.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/745-dusk.png" },
-  { id: 774, name: "Minior Core Form", game: "Sun & Moon", desc: "Minior reveals its colorful core when HP drops below 50%. The color is set at capture and never changes.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/774-red-meteor.png" },
-  { id: 422, name: "Shellos West Sea", game: "Diamond & Pearl", desc: "East vs. West Sea Shellos differ by location in Sinnoh — regional variants before they were mainstream.", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/422.png" },
+  { id: 720, name: "Hoopa Unbound", game: "Omega Ruby & Alpha Sapphire", desc: "Hoopa Unbound was obtainable only by using the Prison Bottle — a limited in-game item distributed via event.", sprite: `${ART}/720.png` },
+  { id: 647, name: "Keldeo Resolute Form", game: "Black 2 & White 2", desc: "Transforms only after learning Secret Sword, which was available only through a now-expired in-game event.", sprite: `${ART}/647.png` },
+  { id: 746, name: "Wishiwashi School Form", game: "Sun & Moon", desc: "A single, weak fish that becomes a terrifying school at level 20+. Often overlooked in competitive play.", sprite: `${ART}/746.png` },
+  { id: 710, name: "Pumpkaboo Super Size", game: "X & Y", desc: "One of four size variants. Super Size has the highest HP but slowest Speed of any Pumpkaboo.", sprite: `${ART}/710.png` },
+  { id: 745, name: "Lycanroc Dusk Form", game: "Ultra Sun & Ultra Moon", desc: "Evolve Rockruff with Own Tempo during the evening — a form many players missed entirely.", sprite: `${ART}/745.png` },
+  { id: 774, name: "Minior Core Form", game: "Sun & Moon", desc: "Minior reveals its colorful core when HP drops below 50%. The core color is determined at catch and never changes.", sprite: `${ART}/774.png` },
+  { id: 422, name: "Shellos West Sea", game: "Diamond & Pearl", desc: "East vs. West Sea Shellos differ by location in Sinnoh — regional variants before they were mainstream.", sprite: `${ART}/422.png` },
+  { id: 744, name: "Rockruff Own Tempo", game: "Ultra Sun & Ultra Moon", desc: "The rarest Rockruff — obtained via special distribution event. Only this Rockruff can evolve into Lycanroc Dusk Form.", sprite: `${ART}/744.png` },
 ];
 
 const PIKACHU_FORMS = [
@@ -51,10 +54,12 @@ const PIKACHU_FORMS = [
   { name: "World Cap", sprite: "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10160.png" },
 ];
 
+const WW_BASE = "https://windswaves.pokemon.com/_images/feb_27_2026";
+
 const WW_NEWS = [
-  { tag: "Winds & Waves", title: "New Starter Trio Revealed", desc: "Three brand-new starter Pokemon representing aquatic, wind, and storm themes.", date: "Mar 8, 2025" },
-  { tag: "Gameplay", title: "Open-World Sailing Mechanic Confirmed", desc: "Traverse massive oceanic regions with a fully controllable sailboat. Pokemon appear in the wild ocean.", date: "Mar 7, 2025" },
-  { tag: "Characters", title: "New Rival & Professor Introduced", desc: "Meet your rival Maren and Professor Coral, the region's Pokemon professor.", date: "Mar 7, 2025" },
+  { tag: "Starters", title: "First Partner Pokemon Revealed — Browt, Pombon & Gecqua", desc: "Three brand-new starter Pokemon officially unveiled for the 10th generation.", date: "Feb 27, 2026", img: `${WW_BASE}/p05_01.png` },
+  { tag: "Gameplay", title: "Open-World Island Sailing Confirmed", desc: "Traverse massive oceanic regions with a fully controllable sailboat between 8+ islands.", date: "Feb 27, 2026", img: `${WW_BASE}/p03_02.png` },
+  { tag: "Characters", title: "Version-Exclusive Trainers Revealed", desc: "Meet the two new protagonists — their outfits differ between Pokemon Winds and Pokemon Waves.", date: "Feb 27, 2026", img: `${WW_BASE}/p04_01.png` },
 ];
 
 const WW_CHARACTERS = [
@@ -415,6 +420,31 @@ export default function PortalHome() {
       {/* ─── MAIN FEED ─── */}
       <main className={styles.main}>
 
+        {/* ── HERO BANNER ── */}
+        <div className={styles.heroBanner} onClick={() => setVideoOpen(true)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${WW_BASE}/p03_01.png`} alt="Pokemon Winds & Waves" className={styles.heroBannerBg} />
+          <div className={styles.heroBannerOverlay} />
+          <div className={styles.heroBannerContent}>
+            <div className={styles.heroBannerEyebrow}>
+              <span className={styles.heroBannerLive}>NEW ANNOUNCEMENT</span>
+              <span className={styles.heroBannerDate}>Feb 27, 2026 · Pokemon Day</span>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${WW_BASE}/logos_en_horizontal.png`} alt="Pokemon Winds & Waves" className={styles.heroBannerLogo} />
+            <p className={styles.heroBannerDesc}>The next generation of Pokemon arrives on Nintendo Switch 2 in 2027. Open world, ocean exploration, brand-new starters.</p>
+            <div className={styles.heroBannerActions}>
+              <span className={styles.heroBannerCta}>
+                <PlayIcon />
+                Watch Reveal Trailer
+              </span>
+              <Link href="/winds-waves" className={styles.heroBannerLink} onClick={(e) => e.stopPropagation()}>
+                Full Game Page <ArrowRight />
+              </Link>
+            </div>
+          </div>
+        </div>
+
         {/* WINDS & WAVES */}
         <section className={styles.newsSection} id="winds-waves">
           <div className={styles.newsSectionHeader}>
@@ -424,29 +454,6 @@ export default function PortalHome() {
               <span className={`${styles.newsSectionBadge} ${styles.badgeNew}`}>NEW</span>
             </div>
             <Link href="/winds-waves" className={styles.seeAllLink}>See all <ArrowRight /></Link>
-          </div>
-
-          {/* Featured trailer card */}
-          <div className={styles.featuredCard}>
-            <div className={styles.featuredThumb} onClick={() => setVideoOpen(true)}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://windswaves.pokemon.com/_images/feb_27_2026/trailer_thumbnail.png"
-                alt="Winds & Waves Announcement Trailer"
-                className={styles.featuredThumbImg}
-              />
-              <div className={styles.featuredPlayOverlay}>
-                <div className={styles.playBtn}><PlayIcon /></div>
-              </div>
-            </div>
-            <div className={styles.featuredMeta}>
-              <span className={styles.featuredMetaTag}>TRAILER</span>
-              <div className={styles.featuredMetaContent}>
-                <div className={styles.featuredMetaTitle}>Official Announcement Trailer — Pokemon Winds &amp; Waves</div>
-                <div className={styles.featuredMetaDesc}>A brand-new Pokemon adventure across vast oceans and uncharted islands. Set sail, discover, and catch.</div>
-                <div className={styles.featuredMetaDate}>March 8, 2025</div>
-              </div>
-            </div>
           </div>
 
           {/* Quick links */}
@@ -476,9 +483,7 @@ export default function PortalHome() {
             <div className={styles.charStrip}>
               {WW_CHARACTERS.map((c) => (
                 <div key={c.name} className={styles.charCard}>
-                  <div className={styles.charAvatarPlaceholder}>
-                    <UsersIcon />
-                  </div>
+                  <div className={styles.charAvatarPlaceholder}><UsersIcon /></div>
                   <div className={styles.charName}>{c.name}</div>
                   <div className={styles.charRole}>{c.role}</div>
                 </div>
@@ -486,14 +491,13 @@ export default function PortalHome() {
             </div>
           </div>
 
-          {/* Related articles */}
+          {/* Related articles with real images */}
           <div className={styles.subSectionLabel}>Related Articles</div>
           <div className={styles.newsGrid}>
             {WW_NEWS.map((n) => (
               <Link key={n.title} href="/winds-waves" className={styles.newsCard}>
-                <div className={styles.newsCardThumbPlaceholder}>
-                  <WavesIcon />
-                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={n.img} alt={n.title} className={styles.newsCardThumb} />
                 <div className={styles.newsCardBody}>
                   <div className={styles.newsCardTag}>{n.tag}</div>
                   <div className={styles.newsCardTitle}>{n.title}</div>
@@ -525,9 +529,7 @@ export default function PortalHome() {
           <div className={styles.newsGrid}>
             {POKEOPIA_NEWS.map((n) => (
               <Link key={n.title} href="/pokeopia" className={styles.newsCard}>
-                <div className={styles.newsCardThumbPlaceholder}>
-                  <CityIcon />
-                </div>
+                <div className={styles.newsCardThumbPlaceholder}><CityIcon /></div>
                 <div className={styles.newsCardBody}>
                   <div className={styles.newsCardTag}>{n.tag}</div>
                   <div className={styles.newsCardTitle}>{n.title}</div>
