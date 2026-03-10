@@ -471,8 +471,10 @@ export default function PortalHome() {
             <div className={styles.formStrip}>
               {PIKACHU_FORMS.map((f) => (
                 <div key={f.name} className={styles.formCard}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={f.sprite} alt={f.name} className={styles.formCardImg} />
+                  <div className={styles.formCardImgWell}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={f.sprite} alt={f.name} className={styles.formCardImg} />
+                  </div>
                   <div className={styles.formCardName}>{f.name}</div>
                 </div>
               ))}
@@ -579,67 +581,81 @@ export default function PortalHome() {
       <aside className={styles.rightPanel}>
 
         {/* Pokemon of the Day */}
-        <div className={styles.widget}>
-          <div className={styles.widgetHeader}>
+        <div className={`${styles.widget} ${styles.podPanel}`}>
+          <div className={`${styles.widgetHeader} ${styles.widgetHeaderPOD}`}>
             <span className={styles.widgetTitle}>Pokemon of the Day</span>
             <button className={styles.widgetRefresh} onClick={() => fetchPOD(Math.random() * 999999 | 0)} title="New Pokemon">
               <RefreshIcon />
             </button>
           </div>
-          <div className={styles.widgetBody}>
-            {podLoading ? (
-              <>
-                <div className={`${styles.skeleton} ${styles.skeletonSpriteCircle}`} />
-                <div className={`${styles.skeleton} ${styles.skeletonText}`} style={{ width: "60%", margin: "0 auto 8px" }} />
-                <div className={`${styles.skeleton} ${styles.skeletonText}`} style={{ width: "40%", margin: "0 auto 8px" }} />
-              </>
-            ) : pod ? (
-              <>
+          {podLoading ? (
+            <div style={{ padding: "0 14px 16px" }}>
+              <div className={`${styles.skeleton} ${styles.skeletonSpriteCircle}`} />
+              <div className={`${styles.skeleton} ${styles.skeletonText}`} style={{ width: "60%", margin: "0 auto 8px" }} />
+              <div className={`${styles.skeleton} ${styles.skeletonText}`} style={{ width: "40%", margin: "0 auto 8px" }} />
+            </div>
+          ) : pod ? (
+            <>
+              <div className={styles.podSpriteStage}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={pod.sprite} alt={pod.name} className={styles.podSprite} />
+              </div>
+              <div className={styles.podBody}>
                 <div className={styles.podName}>{pod.name}</div>
                 <div className={styles.podNumber}>#{String(pod.id).padStart(4, "0")}</div>
                 <div className={styles.podTypes}>
                   {pod.types.map((t) => (
-                    <span key={t} className={styles.typeBadge} style={{ background: TYPE_COLORS[t] ?? "#888", color: "#fff" }}>{t}</span>
+                    <span key={t} className={styles.typeBadge} style={{ background: TYPE_COLORS[t] ?? "#888" }}>{t}</span>
                   ))}
                 </div>
                 <div className={styles.podStats}>
-                  <div className={styles.podStat}><div className={styles.podStatVal}>{pod.hp}</div><div className={styles.podStatLabel}>HP</div></div>
-                  <div className={styles.podStat}><div className={styles.podStatVal}>{pod.atk}</div><div className={styles.podStatLabel}>ATK</div></div>
-                  <div className={styles.podStat}><div className={styles.podStatVal}>{pod.spd}</div><div className={styles.podStatLabel}>SPD</div></div>
+                  <div className={styles.podStatRow}>
+                    <span className={styles.podStatLabel}>HP</span>
+                    <div className={styles.podStatBar}><div className={styles.podStatBarFill} style={{ width: `${Math.min(100, pod.hp / 255 * 100)}%` }} /></div>
+                    <span className={styles.podStatVal}>{pod.hp}</span>
+                  </div>
+                  <div className={styles.podStatRow}>
+                    <span className={styles.podStatLabel}>ATK</span>
+                    <div className={styles.podStatBar}><div className={`${styles.podStatBarFill} ${styles.podStatBarFillAtk}`} style={{ width: `${Math.min(100, pod.atk / 255 * 100)}%` }} /></div>
+                    <span className={styles.podStatVal}>{pod.atk}</span>
+                  </div>
+                  <div className={styles.podStatRow}>
+                    <span className={styles.podStatLabel}>SPD</span>
+                    <div className={styles.podStatBar}><div className={`${styles.podStatBarFill} ${styles.podStatBarFillSpd}`} style={{ width: `${Math.min(100, pod.spd / 255 * 100)}%` }} /></div>
+                    <span className={styles.podStatVal}>{pod.spd}</span>
+                  </div>
                 </div>
-                <Link href={`/pokemon/${pod.id}`} className={styles.podViewBtn}>View in Pokedex</Link>
-              </>
-            ) : (
-              <div style={{ textAlign: "center", color: "#94A3B8", fontSize: 13 }}>Failed to load</div>
-            )}
-          </div>
+                <Link href={`/pokemon/${pod.id}`} className={styles.podViewBtn}>View in Pokédex</Link>
+              </div>
+            </>
+          ) : (
+            <div style={{ textAlign: "center", padding: "20px", color: "#94A3B8", fontSize: 13 }}>Failed to load</div>
+          )}
         </div>
 
         {/* Forgotten Form */}
-        <div className={styles.widget}>
-          <div className={styles.widgetHeader}>
+        <div className={`${styles.widget} ${styles.forgottenPanel}`}>
+          <div className={`${styles.widgetHeader} ${styles.widgetHeaderFF}`}>
             <span className={styles.widgetTitle}>Forgotten Form of the Day</span>
           </div>
-          <div className={styles.widgetBody}>
-            <div style={{ textAlign: "center", padding: "20px 0" }}>
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,203,5,0.15)" strokeWidth="1.5" style={{ display: "block", margin: "0 auto 12px" }}>
-                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          <div className={styles.forgottenBody}>
+            <div className={styles.forgottenIcon}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/>
               </svg>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "var(--text-primary)", marginBottom: 6 }}>Database Coming Soon</div>
-              <div style={{ fontSize: 11, color: "var(--text-secondary)", lineHeight: 1.6 }}>A curated database of forgotten forms is being built. Check back soon.</div>
             </div>
+            <div className={styles.forgottenTitle}>Database Coming Soon</div>
+            <div className={styles.forgottenDesc}>A curated database of forgotten forms is being assembled. Check back soon.</div>
           </div>
         </div>
 
         {/* Card of the Day */}
-        <div className={styles.widget}>
-          <div className={styles.widgetHeader}>
+        <div className={`${styles.widget} ${styles.codPanel}`}>
+          <div className={`${styles.widgetHeader} ${styles.widgetHeaderCOD}`}>
             <span className={styles.widgetTitle}>Card of the Day</span>
           </div>
-          <div className={styles.widgetBody}>
-            <div className={styles.codCard}>
+          <div className={styles.codBody}>
+            <div className={styles.codDisplayCase}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="https://images.pokemontcg.io/sv1/1.png" alt="Card of the Day" className={styles.codCardImg} />
             </div>
