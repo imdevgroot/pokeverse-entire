@@ -7,8 +7,17 @@ const nextConfig = {
         hostname: 'raw.githubusercontent.com',
         pathname: '/PokeAPI/**',
       },
+      {
+        protocol: 'https',
+        hostname: '**.pokemon.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.pokemontcg.io',
+      },
     ],
   },
+  generateBuildId: async () => `build-${Date.now()}`,
 };
 
 module.exports = nextConfig;
