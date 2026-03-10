@@ -19,7 +19,7 @@
   justify-content: space-between;
   padding: 0 20px;
   height: 58px;
-  background: rgba(13,12,29,0.95);
+  background: rgba(14,18,64,0.95);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -38,7 +38,7 @@
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 700;
-  background: linear-gradient(135deg, #4fc3f7, #60a5fa);
+  background: linear-gradient(135deg, #f59e0b, #60a5fa);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -78,7 +78,7 @@
 
 .topBarSearchInput:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(79,195,247,0.15);
+  box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
 }
 
 .topBarSearchInput::placeholder { color: var(--text-muted); }
@@ -117,7 +117,7 @@
 .topBarBtn:hover {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(79,195,247,0.08);
+  background: rgba(245,158,11,0.08);
 }
 
 /* ─── LEFT SIDEBAR ────────────────────────────────────────── */
@@ -131,7 +131,7 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
-  background: rgba(13,12,29,0.4);
+  background: rgba(14,18,64,0.4);
 }
 
 .sideSectionHeader {
@@ -172,7 +172,7 @@
 
 .sideLink:hover {
   color: var(--text-primary);
-  background: rgba(79,195,247,0.06);
+  background: rgba(245,158,11,0.06);
   border-left-color: var(--accent);
 }
 
@@ -197,7 +197,7 @@
 
 .sideLinkBadge {
   font-size: 10px;
-  background: rgba(79,195,247,0.15);
+  background: rgba(245,158,11,0.15);
   color: var(--accent);
   padding: 1px 7px;
   border-radius: 10px;
@@ -281,9 +281,9 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(13,12,29,0.97) 0%,
-    rgba(13,12,29,0.80) 45%,
-    rgba(13,12,29,0.15) 100%
+    rgba(14,18,64,0.97) 0%,
+    rgba(14,18,64,0.80) 45%,
+    rgba(14,18,64,0.15) 100%
   );
 }
 
@@ -352,7 +352,7 @@
   gap: 8px;
   padding: 10px 20px;
   background: white;
-  color: #080b12;
+  color: #0e1240;
   border-radius: 10px;
   font-size: 13px;
   font-weight: 700;
@@ -480,7 +480,7 @@
 .quickLink:hover {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(79,195,247,0.06);
+  background: rgba(245,158,11,0.06);
   transform: translateY(-1px);
 }
 
@@ -756,7 +756,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background: rgba(13,12,29,0.3);
+  background: rgba(14,18,64,0.3);
 }
 
 /* ─── WIDGET ──────────────────────────────────────────────── */
@@ -809,11 +809,11 @@
   width: 108px;
   height: 108px;
   object-fit: contain;
-  filter: drop-shadow(0 4px 16px rgba(79,195,247,0.25));
+  filter: drop-shadow(0 4px 16px rgba(245,158,11,0.25));
   transition: filter 0.3s;
 }
 
-.widget:hover .podSprite { filter: drop-shadow(0 6px 24px rgba(79,195,247,0.4)); }
+.widget:hover .podSprite { filter: drop-shadow(0 6px 24px rgba(245,158,11,0.4)); }
 
 .podName {
   text-align: center;
@@ -863,8 +863,8 @@
   display: block;
   width: 100%;
   padding: 9px;
-  background: rgba(79,195,247,0.12);
-  border: 1px solid rgba(79,195,247,0.25);
+  background: rgba(245,158,11,0.12);
+  border: 1px solid rgba(245,158,11,0.25);
   border-radius: 9px;
   color: var(--accent);
   font-size: 12px;
@@ -877,8 +877,8 @@
 }
 
 .podViewBtn:hover {
-  background: rgba(79,195,247,0.22);
-  border-color: rgba(79,195,247,0.5);
+  background: rgba(245,158,11,0.22);
+  border-color: rgba(245,158,11,0.5);
   transform: translateY(-1px);
 }
 
@@ -1027,3 +1027,4 @@
   .heroBannerContent { padding: 20px; }
   .heroBannerLogo { width: 220px; }
 }
+
