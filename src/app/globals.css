@@ -9,7 +9,7 @@
   --pokemon-yellow:   #FFCB05;
   --pokemon-blue:     #3B4CCA;
   --battle-red:       #FF3B3B;
-  --bg-primary:       #0F172A;   /* deep navy */
+  --bg-primary:       #0D0D12;   /* near-black neutral */
   --bg-surface:       #1E293B;   /* card bg */
   --bg-raised:        #263548;   /* elevated */
   --bg-card:          #1E293B;
@@ -73,11 +73,9 @@ html {
 }
 
 body {
-  background: #0F172A;
+  background: #0D0D12;
   background-image:
-    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(59,76,202,0.35) 0%, transparent 55%),
-    radial-gradient(ellipse 80% 40% at 90% 80%, rgba(255,203,5,0.06) 0%, transparent 50%),
-    radial-gradient(ellipse 60% 30% at 0% 60%, rgba(59,76,202,0.08) 0%, transparent 50%);
+    radial-gradient(ellipse 70% 35% at 50% 0%, rgba(255,203,5,0.06) 0%, transparent 60%);
   color: var(--text-primary);
   font-family: var(--font-body, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif);
   min-height: 100vh;
