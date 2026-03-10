@@ -446,10 +446,10 @@ export default function PortalHome() {
         </div>
 
         {/* WINDS & WAVES */}
-        <section className={styles.newsSection} id="winds-waves">
+        <section className={styles.newsSection} id="winds-waves" style={{ "--section-accent": "#3B4CCA" } as React.CSSProperties}>
           <div className={styles.newsSectionHeader}>
             <div className={styles.newsSectionTitle}>
-              <div className={styles.newsSectionTitleIcon} style={{ background: "rgba(96,165,250,0.15)" }}>
+              <div className={styles.newsSectionTitleIcon} style={{ background: "rgba(59,76,202,0.15)", boxShadow: "0 0 12px rgba(59,76,202,0.25)" }}>
                 <WavesIcon />
               </div>
               <span className={styles.newsSectionTitleText}>Pokemon Winds &amp; Waves</span>
@@ -513,9 +513,9 @@ export default function PortalHome() {
 
         {/* POKEOPIA */}
         <section className={styles.newsSection} id="pokeopia">
-          <div className={styles.newsSectionHeader}>
+          <div className={styles.newsSectionHeader} style={{ "--section-accent": "#78C850" } as React.CSSProperties}>
             <div className={styles.newsSectionTitle}>
-              <div className={styles.newsSectionTitleIcon} style={{ background: "rgba(167,139,250,0.15)" }}>
+              <div className={styles.newsSectionTitleIcon} style={{ background: "rgba(120,200,80,0.15)", boxShadow: "0 0 12px rgba(120,200,80,0.2)" }}>
                 <CityIcon />
               </div>
               <span className={styles.newsSectionTitleText}>Pokemon Pokeopia</span>
@@ -547,9 +547,9 @@ export default function PortalHome() {
 
         {/* LATEST NEWS */}
         <section className={styles.newsSection}>
-          <div className={styles.newsSectionHeader}>
+          <div className={styles.newsSectionHeader} style={{ "--section-accent": "#FFCB05" } as React.CSSProperties}>
             <div className={styles.newsSectionTitle}>
-              <div className={styles.newsSectionTitleIcon} style={{ background: "rgba(124,106,255,0.12)" }}>
+              <div className={styles.newsSectionTitleIcon} style={{ background: "rgba(255,203,5,0.12)", boxShadow: "0 0 12px rgba(255,203,5,0.18)" }}>
                 <NewspaperIcon />
               </div>
               <span className={styles.newsSectionTitleText}>Latest News</span>

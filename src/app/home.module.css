@@ -1,14 +1,16 @@
 /* ============================================================
-   PORTAL HOME — Pokemon Companion App Design
+   PORTAL HOME — Pokemon Companion — Full Art-Directed UI
    ============================================================ */
 
 .portal {
   display: grid;
-  grid-template-columns: 260px 1fr 288px;
+  grid-template-columns: 264px 1fr 292px;
   grid-template-rows: auto 1fr;
   min-height: 100vh;
-  max-width: 1680px;
+  max-width: 1700px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
 /* ─── TOP NAV ─────────────────────────────────────────────── */
@@ -17,96 +19,94 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
-  height: 60px;
-  background: rgba(13,13,18,0.92);
-  backdrop-filter: blur(16px);
+  padding: 0 22px;
+  height: 62px;
+  background: rgba(2,6,23,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255,203,5,0.15);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  box-shadow: 0 1px 0 rgba(255,203,5,0.08), 0 4px 30px rgba(0,0,0,0.5);
 }
 
-.topBarLogo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
+/* Decorative topbar accent line */
+.topBar::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,203,5,0.4) 30%, rgba(59,76,202,0.4) 60%, transparent 100%);
+  pointer-events: none;
 }
+
+.topBarLogo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 
 .topBarLogoText {
   font-family: var(--font-display);
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 700;
   background: linear-gradient(135deg, #FFCB05 0%, #FF8C00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  letter-spacing: -0.01em;
-  filter: drop-shadow(0 0 8px rgba(255,203,5,0.4));
+  letter-spacing: 0.01em;
+  filter: drop-shadow(0 0 10px rgba(255,203,5,0.4));
 }
 
 .topBarVersion {
-  font-size: 10px;
-  color: var(--text-muted);
-  font-weight: 600;
-  background: rgba(255,203,5,0.08);
+  font-size: 9px;
+  color: rgba(255,203,5,0.55);
+  font-weight: 700;
+  background: rgba(255,203,5,0.07);
   padding: 2px 8px;
   border-radius: 20px;
-  border: 1px solid rgba(255,203,5,0.2);
-  color: rgba(255,203,5,0.6);
+  border: 1px solid rgba(255,203,5,0.18);
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.topBarSearch {
-  flex: 1;
-  max-width: 400px;
-  margin: 0 24px;
-  position: relative;
-}
+.topBarSearch { flex: 1; max-width: 400px; margin: 0 24px; position: relative; }
 
 .topBarSearchInput {
   width: 100%;
-  background: rgba(30,41,59,0.8);
-  border: 1px solid rgba(255,203,5,0.2);
-  border-radius: 12px;
-  padding: 8px 14px 8px 38px;
+  background: rgba(17,24,39,0.85);
+  border: 1px solid rgba(255,203,5,0.15);
+  border-radius: 14px;
+  padding: 9px 14px 9px 38px;
   color: var(--text-primary);
   font-size: 13px;
   font-family: var(--font-body);
   outline: none;
-  transition: all 0.2s;
+  transition: all 0.22s;
 }
 
 .topBarSearchInput:focus {
-  border-color: rgba(255,203,5,0.5);
-  box-shadow: 0 0 0 3px rgba(255,203,5,0.1), 0 0 16px rgba(255,203,5,0.15);
-  background: rgba(30,41,59,1);
+  border-color: rgba(255,203,5,0.45);
+  background: rgba(17,24,39,1);
+  box-shadow: 0 0 0 3px rgba(255,203,5,0.08), 0 0 20px rgba(255,203,5,0.12);
 }
 
 .topBarSearchInput::placeholder { color: var(--text-muted); }
 
 .topBarSearchIcon {
-  position: absolute;
-  left: 11px;
-  top: 50%;
+  position: absolute; left: 12px; top: 50%;
   transform: translateY(-50%);
-  color: rgba(255,203,5,0.4);
+  color: rgba(255,203,5,0.35);
 }
 
 .topBarActions { display: flex; align-items: center; gap: 6px; }
 
 .topBarBtn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  display: flex; align-items: center; gap: 6px;
   padding: 7px 14px;
   background: transparent;
-  border: 1px solid rgba(255,203,5,0.2);
+  border: 1px solid rgba(255,203,5,0.15);
   border-radius: 10px;
   color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 12px; font-weight: 600;
   font-family: var(--font-body);
   cursor: pointer;
   transition: all 0.2s;
@@ -115,50 +115,58 @@
 
 .topBarBtn:hover {
   border-color: rgba(255,203,5,0.5);
-  color: var(--pokemon-yellow);
-  background: rgba(255,203,5,0.06);
-  box-shadow: 0 0 12px rgba(255,203,5,0.15);
+  color: var(--pk-yellow);
+  background: rgba(255,203,5,0.07);
+  box-shadow: 0 0 14px rgba(255,203,5,0.15);
 }
 
 /* ─── LEFT SIDEBAR ────────────────────────────────────────── */
 .sidebar {
   grid-column: 1;
-  background: rgba(13,13,18,0.6);
+  background: rgba(2,6,23,0.55);
+  backdrop-filter: blur(12px);
   border-right: 1px solid rgba(255,203,5,0.1);
-  padding: 16px 0 20px;
+  padding: 14px 0 24px;
   position: sticky;
-  top: 60px;
-  height: calc(100vh - 60px);
+  top: 62px;
+  height: calc(100vh - 62px);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(59,76,202,0.4) transparent;
-  backdrop-filter: blur(8px);
 }
 
+/* Section header with pokeball-style bullet */
 .sideSectionHeader {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 18px;
+  padding: 8px 18px 5px;
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255,203,5,0.45);
+  color: rgba(255,203,5,0.38);
   font-family: var(--font-display);
   margin-top: 10px;
 }
 
-/* Pokéball bullet for section headers */
+/* Pokéball-inspired section bullet */
 .sideSectionHeader::before {
   content: "";
   display: block;
-  width: 10px;
-  height: 10px;
+  width: 12px; height: 12px;
   border-radius: 50%;
-  border: 2px solid rgba(255,203,5,0.4);
   flex-shrink: 0;
-  background: linear-gradient(180deg, rgba(255,203,5,0.3) 0%, rgba(255,203,5,0.3) 45%, rgba(255,203,5,0.15) 45%, rgba(255,203,5,0.15) 55%, transparent 55%);
+  border: 1.5px solid rgba(255,203,5,0.35);
+  background:
+    linear-gradient(180deg,
+      rgba(255,203,5,0.25) 0%,
+      rgba(255,203,5,0.25) 42%,
+      rgba(255,203,5,0.5) 42%,
+      rgba(255,203,5,0.5) 58%,
+      rgba(255,203,5,0.15) 58%,
+      rgba(255,203,5,0.15) 100%
+    );
 }
 
 .sideLink {
@@ -176,63 +184,76 @@
   cursor: pointer;
   background: transparent;
   border-top: none; border-right: none; border-bottom: none;
-  width: 100%;
-  text-align: left;
+  width: 100%; text-align: left;
+  position: relative;
 }
 
 .sideLink:hover {
-  color: var(--pokemon-yellow);
-  background: rgba(255,203,5,0.05);
-  border-left-color: var(--pokemon-yellow);
+  color: var(--pk-yellow);
+  background: linear-gradient(90deg, rgba(255,203,5,0.07), rgba(59,76,202,0.05));
+  border-left-color: rgba(255,203,5,0.6);
+}
+
+/* Active sidebar state */
+.sideLinkActive {
+  background: linear-gradient(90deg, rgba(255,203,5,0.14), rgba(59,76,202,0.18)) !important;
+  border-left-color: #FFCB05 !important;
+  color: var(--pk-yellow) !important;
+  box-shadow: inset 0 0 14px rgba(255,203,5,0.06);
+}
+
+.sideLinkActive::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 60%;
+  background: var(--pk-yellow);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 8px rgba(255,203,5,0.6);
 }
 
 .sideLinkIcon {
-  width: 20px;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-  color: var(--text-muted);
-  transition: color 0.18s;
+  width: 20px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--text-muted); transition: color 0.18s;
 }
 
-.sideLink:hover .sideLinkIcon { color: var(--pokemon-yellow); }
+.sideLink:hover .sideLinkIcon, .sideLinkActive .sideLinkIcon { color: var(--pk-yellow); }
+
 .sideLinkText { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .sideLinkBadge {
   font-size: 10px;
-  background: rgba(255,203,5,0.12);
-  color: var(--pokemon-yellow);
-  padding: 1px 7px;
-  border-radius: 10px;
-  font-weight: 700;
+  background: rgba(255,203,5,0.1);
+  color: var(--pk-yellow);
+  padding: 1px 7px; border-radius: 10px; font-weight: 700;
   border: 1px solid rgba(255,203,5,0.2);
 }
 
 .sideLinkNew {
   font-size: 9px;
-  background: rgba(255,59,59,0.12);
+  background: rgba(255,59,59,0.1);
   color: #FF6B6B;
-  padding: 1px 6px;
-  border-radius: 10px;
-  font-weight: 700;
-  border: 1px solid rgba(255,59,59,0.25);
+  padding: 1px 6px; border-radius: 10px; font-weight: 700;
+  border: 1px solid rgba(255,59,59,0.22);
   letter-spacing: 0.04em;
 }
 
 .sideDivider {
   height: 1px;
-  background: rgba(255,203,5,0.08);
+  background: linear-gradient(90deg, transparent, rgba(255,203,5,0.12), transparent);
   margin: 12px 18px;
 }
 
-/* Game-dot indicators */
-.sideLinkWW::before   { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-ww); flex-shrink: 0; box-shadow: 0 0 6px rgba(59,76,202,0.6); }
-.sideLinkPO::before   { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-pokeopia); flex-shrink: 0; box-shadow: 0 0 6px rgba(120,200,80,0.6); }
-.sideLinkFRLG::before { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-frlg); flex-shrink: 0; box-shadow: 0 0 6px rgba(255,59,59,0.6); }
+/* Glowing game-color dots for new-game links */
+.sideLinkWW::before   { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: #3B4CCA; flex-shrink: 0; box-shadow: 0 0 7px rgba(59,76,202,0.7); }
+.sideLinkPO::before   { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: #78C850; flex-shrink: 0; box-shadow: 0 0 7px rgba(120,200,80,0.7); }
+.sideLinkFRLG::before { content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; background: #FF3B3B; flex-shrink: 0; box-shadow: 0 0 7px rgba(255,59,59,0.7); }
 
 /* ─── MAIN CONTENT ────────────────────────────────────────── */
 .main {
   grid-column: 2;
-  padding: 24px 28px;
+  padding: 26px 30px;
   overflow-y: auto;
   min-width: 0;
 }
@@ -240,19 +261,25 @@
 /* ─── HERO BANNER ─────────────────────────────────────────── */
 .heroBanner {
   position: relative;
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
-  margin-bottom: 32px;
-  min-height: 310px;
+  margin-bottom: 34px;
+  min-height: 320px;
   cursor: pointer;
   border: 1px solid rgba(255,203,5,0.2);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,203,5,0.08);
+  box-shadow:
+    0 14px 50px rgba(0,0,0,0.65),
+    0 0 0 1px rgba(255,203,5,0.06),
+    inset 0 0 30px rgba(59,76,202,0.08);
   transition: all 0.3s;
 }
 
 .heroBanner:hover {
   border-color: rgba(255,203,5,0.4);
-  box-shadow: 0 16px 50px rgba(0,0,0,0.6), 0 0 30px rgba(255,203,5,0.12);
+  box-shadow:
+    0 0 30px rgba(255,203,5,0.14),
+    0 20px 60px rgba(0,0,0,0.75),
+    0 0 0 1px rgba(255,203,5,0.12);
   transform: translateY(-2px);
 }
 
@@ -265,85 +292,93 @@
 
 .heroBanner:hover .heroBannerBg { transform: scale(1.03); }
 
+/* Cinematic two-layer overlay */
 .heroBannerOverlay {
   position: absolute; inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(8,8,14,0.96) 0%,
-    rgba(8,8,14,0.78) 48%,
-    rgba(8,8,14,0.1) 100%
-  );
+  background:
+    linear-gradient(180deg, rgba(2,6,23,0.12), rgba(2,6,23,0.72)),
+    linear-gradient(90deg, rgba(2,6,23,0.72), rgba(2,6,23,0.12));
 }
 
 .heroBannerContent {
   position: relative; z-index: 2;
-  padding: 36px 36px;
-  max-width: 540px;
-  display: flex; flex-direction: column; gap: 14px;
-  min-height: 310px; justify-content: center;
+  padding: 40px 40px;
+  max-width: 560px;
+  display: flex; flex-direction: column; gap: 16px;
+  min-height: 320px; justify-content: center;
 }
 
-.heroBannerEyebrow {
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-}
+.heroBannerEyebrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 .heroBannerLive {
-  font-size: 9px; font-weight: 700; letter-spacing: 0.16em;
+  font-size: 9px; font-weight: 700; letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--pokemon-yellow);
+  color: var(--pk-yellow);
   background: rgba(255,203,5,0.12);
   border: 1px solid rgba(255,203,5,0.3);
-  padding: 3px 10px; border-radius: 20px;
+  padding: 4px 12px; border-radius: 20px;
   font-family: var(--font-display);
-  box-shadow: 0 0 10px rgba(255,203,5,0.2);
-  animation: yellowPulse 3s infinite;
+  box-shadow: 0 0 12px rgba(255,203,5,0.22);
+  animation: pkGlow 3s infinite;
 }
 
-.heroBannerDate { font-size: 11px; color: rgba(255,255,255,0.4); }
+.heroBannerDate { font-size: 11px; color: rgba(255,255,255,0.38); }
 
 .heroBannerLogo {
   width: 320px; max-width: 100%; height: auto;
-  filter: drop-shadow(0 2px 16px rgba(0,0,0,0.6));
+  filter: drop-shadow(0 2px 20px rgba(0,0,0,0.7));
 }
 
 .heroBannerDesc {
   font-size: 13px; color: rgba(255,255,255,0.65);
-  line-height: 1.7; margin: 0; max-width: 420px;
+  line-height: 1.75; margin: 0; max-width: 420px;
 }
 
 .heroBannerActions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 .heroBannerCta {
   display: flex; align-items: center; gap: 8px;
-  padding: 10px 20px;
+  padding: 11px 22px;
   background: linear-gradient(135deg, #FFCB05, #FF8C00);
   color: #0F172A;
-  border-radius: 12px; font-size: 13px; font-weight: 800;
+  border-radius: 14px; font-size: 13px; font-weight: 800;
   font-family: var(--font-body);
-  transition: all 0.2s;
-  box-shadow: 0 4px 20px rgba(255,203,5,0.35);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 6px 20px rgba(255,203,5,0.38), 0 0 18px rgba(255,203,5,0.22);
+  transition: all 0.22s;
 }
 
 .heroBanner:hover .heroBannerCta {
-  box-shadow: 0 6px 28px rgba(255,203,5,0.5);
+  box-shadow: 0 10px 28px rgba(255,203,5,0.46), 0 0 22px rgba(255,203,5,0.30);
   transform: translateY(-1px);
 }
 
 .heroBannerLink {
   display: flex; align-items: center; gap: 6px;
-  font-size: 12px; color: rgba(255,255,255,0.65);
-  text-decoration: none; font-weight: 600;
-  transition: all 0.2s;
+  font-size: 12px; color: rgba(255,255,255,0.6);
+  text-decoration: none; font-weight: 600; transition: all 0.2s;
 }
-.heroBannerLink:hover { color: white; gap: 10px; }
+.heroBannerLink:hover { color: rgba(255,255,255,0.9); gap: 10px; }
 
 /* ─── SECTION HEADERS ─────────────────────────────────────── */
-.newsSection { margin-bottom: 40px; }
+.newsSection { margin-bottom: 42px; }
 
 .newsSectionHeader {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 16px; padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255,203,5,0.12);
+  border-bottom: 1px solid rgba(255,203,5,0.1);
+  position: relative;
+}
+
+/* Accent underline — inherits section color */
+.newsSectionHeader::after {
+  content: "";
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 60px; height: 2px;
+  background: var(--section-accent, #FFCB05);
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--section-accent, rgba(255,203,5,0.6));
 }
 
 .newsSectionTitle { display: flex; align-items: center; gap: 10px; }
@@ -355,8 +390,7 @@
 }
 
 .newsSectionTitleText {
-  font-family: var(--font-display);
-  font-size: 18px; font-weight: 700;
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
   color: var(--text-primary); letter-spacing: -0.02em;
 }
 
@@ -368,90 +402,90 @@
 
 .badgeNew {
   background: rgba(255,203,5,0.1); color: #FFCB05;
-  border: 1px solid rgba(255,203,5,0.25);
+  border: 1px solid rgba(255,203,5,0.24);
+  box-shadow: 0 0 8px rgba(255,203,5,0.12);
 }
 
 .badgeLive {
   background: rgba(16,185,129,0.1); color: #10b981;
-  border: 1px solid rgba(16,185,129,0.3);
+  border: 1px solid rgba(16,185,129,0.28);
   animation: pulseBadge 2.5s infinite;
 }
 
 @keyframes pulseBadge { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
 .seeAllLink {
-  font-size: 12px; color: rgba(255,203,5,0.7);
+  font-size: 12px; color: rgba(255,203,5,0.65);
   text-decoration: none; display: flex; align-items: center;
   gap: 4px; font-weight: 600; transition: all 0.2s;
 }
-.seeAllLink:hover { color: var(--pokemon-yellow); gap: 8px; }
+.seeAllLink:hover { color: var(--pk-yellow); gap: 8px; text-shadow: 0 0 10px rgba(255,203,5,0.4); }
 
-/* Quick links */
+/* Quick links — premium pill chips */
 .quickLinks { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
 
 .quickLink {
   display: flex; align-items: center; gap: 6px;
   padding: 6px 14px;
-  background: rgba(30,41,59,0.8);
-  border: 1px solid rgba(255,203,5,0.15);
+  background: rgba(17,24,39,0.85);
+  border: 1px solid rgba(255,203,5,0.14);
   border-radius: 20px; font-size: 12px; font-weight: 500;
-  color: var(--text-secondary);
-  text-decoration: none;
+  color: var(--text-secondary); text-decoration: none;
   transition: all 0.2s; cursor: pointer;
+  backdrop-filter: blur(8px);
 }
 
 .quickLink:hover {
   border-color: rgba(255,203,5,0.5);
-  color: var(--pokemon-yellow);
+  color: var(--pk-yellow);
   background: rgba(255,203,5,0.06);
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(255,203,5,0.12);
+  box-shadow: 0 4px 16px rgba(255,203,5,0.14);
 }
 
-/* ─── NEWS CARDS ──────────────────────────────────────────── */
+/* ─── NEWS CARDS — Game Panel Style ──────────────────────── */
 .newsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
+  gap: 14px;
 }
 
 .newsCard {
-  background: linear-gradient(145deg, #1E293B, #111827);
-  border: 1px solid rgba(255,203,5,0.15);
+  background: linear-gradient(145deg, #111827, #0F172A);
+  border: 1px solid rgba(255,203,5,0.16);
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.55), inset 0 0 12px rgba(59,76,202,0.10);
   transition: all 0.25s;
   text-decoration: none; display: block;
 }
 
 .newsCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 0 20px rgba(255,203,5,0.25), 0 12px 32px rgba(0,0,0,0.5);
+  box-shadow: 0 0 22px rgba(255,203,5,0.18), 0 14px 40px rgba(0,0,0,0.65);
   border-color: rgba(255,203,5,0.35);
 }
 
 .newsCardThumb {
   width: 100%; aspect-ratio: 16/9;
   object-fit: cover; display: block;
-  transition: transform 0.4s;
+  transition: transform 0.45s;
 }
-
-.newsCard:hover .newsCardThumb { transform: scale(1.04); }
+.newsCard:hover .newsCardThumb { transform: scale(1.05); }
 
 .newsCardThumbPlaceholder {
   width: 100%; aspect-ratio: 16/9;
-  background: rgba(30,58,138,0.3);
+  background: rgba(30,58,138,0.25);
   display: flex; align-items: center; justify-content: center;
-  color: rgba(59,76,202,0.4);
+  color: rgba(59,76,202,0.35);
 }
 
-.newsCardBody { padding: 14px 16px; }
+.newsCardBody { padding: 14px 16px 16px; }
 
 .newsCardTag {
   font-size: 9px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.12em;
-  color: var(--pokemon-yellow); margin-bottom: 5px;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--pk-yellow); margin-bottom: 5px;
   font-family: var(--font-display);
 }
 
@@ -465,63 +499,53 @@
 .newsCardDate { font-size: 10px; color: var(--text-muted); margin-top: 8px; }
 
 .subSectionLabel {
-  font-size: 10px; color: rgba(255,203,5,0.4); font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.12em;
+  font-size: 9px; color: rgba(255,203,5,0.38); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.14em;
   margin-bottom: 10px; font-family: var(--font-display);
 }
 
 /* ─── FORM STRIP ──────────────────────────────────────────── */
 .formStrip {
   display: flex; gap: 10px; overflow-x: auto;
-  padding: 4px 0 12px; margin-bottom: 16px;
-  scrollbar-width: thin; scrollbar-color: rgba(59,76,202,0.4) transparent;
+  padding: 4px 0 14px; margin-bottom: 16px;
+  scrollbar-width: thin;
 }
 
 .formCard {
   flex-shrink: 0; width: 96px;
-  background: linear-gradient(145deg, #1E293B, #111827);
-  border: 1px solid rgba(255,203,5,0.15);
-  border-radius: 14px; padding: 10px 8px; text-align: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  transition: all 0.2s; cursor: pointer;
+  background: linear-gradient(145deg, #111827, #0F172A);
+  border: 1px solid rgba(255,203,5,0.14);
+  border-radius: 16px; padding: 10px 8px; text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4), inset 0 0 8px rgba(59,76,202,0.08);
+  transition: all 0.22s; cursor: pointer;
 }
 
 .formCard:hover {
   border-color: rgba(255,203,5,0.4);
   transform: translateY(-3px);
-  box-shadow: 0 0 16px rgba(255,203,5,0.2), 0 8px 20px rgba(0,0,0,0.4);
+  box-shadow: 0 0 18px rgba(255,203,5,0.18), 0 10px 24px rgba(0,0,0,0.5);
 }
 
-.formCardImg {
-  width: 60px; height: 60px;
-  image-rendering: pixelated;
-  margin: 0 auto 6px; display: block;
-}
-
+.formCardImg { width: 60px; height: 60px; image-rendering: pixelated; margin: 0 auto 6px; display: block; }
 .formCardName { font-size: 10px; color: var(--text-secondary); line-height: 1.3; }
 
 /* ─── CHAR STRIP ──────────────────────────────────────────── */
-.charStrip {
-  display: flex; gap: 10px; overflow-x: auto;
-  padding: 4px 0 12px;
-  scrollbar-width: thin;
-}
-
+.charStrip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 12px; scrollbar-width: thin; }
 .charCard { flex-shrink: 0; width: 84px; text-align: center; cursor: pointer; }
 
 .charAvatarPlaceholder {
   width: 52px; height: 52px; border-radius: 50%;
   margin: 0 auto 6px;
-  border: 2px solid rgba(255,203,5,0.2);
-  background: rgba(30,41,59,0.8);
+  border: 2px solid rgba(255,203,5,0.18);
+  background: rgba(17,24,39,0.8);
   display: flex; align-items: center; justify-content: center;
   color: var(--text-muted); transition: all 0.2s;
 }
 
 .charCard:hover .charAvatarPlaceholder {
-  border-color: var(--pokemon-yellow);
-  color: var(--pokemon-yellow);
-  box-shadow: 0 0 16px rgba(255,203,5,0.25);
+  border-color: var(--pk-yellow);
+  color: var(--pk-yellow);
+  box-shadow: 0 0 18px rgba(255,203,5,0.28);
 }
 
 .charName { font-size: 11px; font-weight: 600; color: var(--text-secondary); line-height: 1.3; }
@@ -534,16 +558,16 @@
   display: flex; gap: 16px; padding: 13px 0;
   border-bottom: 1px solid rgba(255,203,5,0.07);
   text-decoration: none; cursor: pointer;
-  transition: all 0.18s; border-radius: 8px;
+  transition: all 0.18s;
 }
 
 .latestNewsItem:last-child { border-bottom: none; }
-.latestNewsItem:hover .latestNewsTitle { color: var(--pokemon-yellow); }
+.latestNewsItem:hover .latestNewsTitle { color: var(--pk-yellow); text-shadow: 0 0 10px rgba(255,203,5,0.3); }
 
 .latestNewsDate { flex-shrink: 0; width: 44px; text-align: center; padding-top: 2px; }
 
 .latestNewsDateDay {
-  font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  font-family: var(--font-display); font-size: 21px; font-weight: 700;
   color: var(--text-primary); line-height: 1;
 }
 
@@ -553,7 +577,8 @@
 }
 
 .latestNewsDivider {
-  width: 1px; background: rgba(255,203,5,0.1);
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255,203,5,0.15), transparent);
   flex-shrink: 0; align-self: stretch;
 }
 
@@ -561,7 +586,7 @@
 
 .latestNewsTag {
   font-size: 9px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.12em; color: var(--pokemon-yellow);
+  letter-spacing: 0.14em; color: var(--pk-yellow);
   margin-bottom: 4px; font-family: var(--font-display);
 }
 
@@ -580,126 +605,145 @@
 /* ─── RIGHT PANEL ─────────────────────────────────────────── */
 .rightPanel {
   grid-column: 3;
-  background: rgba(13,13,18,0.5);
+  background: rgba(2,6,23,0.45);
+  backdrop-filter: blur(12px);
   border-left: 1px solid rgba(255,203,5,0.1);
   padding: 20px 14px;
-  position: sticky; top: 60px;
-  height: calc(100vh - 60px);
+  position: sticky; top: 62px;
+  height: calc(100vh - 62px);
   overflow-y: auto;
   scrollbar-width: thin;
   display: flex; flex-direction: column; gap: 14px;
-  backdrop-filter: blur(8px);
 }
 
-/* ─── WIDGET ──────────────────────────────────────────────── */
+/* ─── WIDGETS — Premium Collector Panels ─────────────────── */
 .widget {
-  background: linear-gradient(145deg, #1E293B, #111827);
-  border: 1px solid rgba(255,203,5,0.15);
-  border-radius: 18px;
+  background: linear-gradient(145deg, #111827, #0F172A);
+  border: 1px solid rgba(255,203,5,0.16);
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 14px rgba(59,76,202,0.1);
   transition: all 0.25s;
 }
 
 .widget:hover {
   border-color: rgba(255,203,5,0.3);
-  box-shadow: 0 0 20px rgba(255,203,5,0.1), 0 12px 32px rgba(0,0,0,0.4);
+  box-shadow: 0 0 24px rgba(255,203,5,0.1), 0 14px 36px rgba(0,0,0,0.6);
 }
 
 .widgetHeader {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 11px 14px;
+  padding: 10px 14px;
   border-bottom: 1px solid rgba(255,203,5,0.1);
-  background: rgba(255,203,5,0.04);
+  background: linear-gradient(90deg, rgba(255,203,5,0.05), rgba(59,76,202,0.05));
+  position: relative;
+}
+
+/* Left accent line on widget header */
+.widgetHeader::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #FFCB05, #FF8C00);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 0 8px rgba(255,203,5,0.5);
 }
 
 .widgetTitle {
   font-family: var(--font-display); font-size: 10px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.14em;
-  color: rgba(255,203,5,0.6);
+  text-transform: uppercase; letter-spacing: 0.16em;
+  color: rgba(255,203,5,0.65);
+  padding-left: 4px;
 }
 
 .widgetRefresh {
   background: transparent; border: none; cursor: pointer;
   color: var(--text-muted); padding: 3px;
-  transition: color 0.2s, transform 0.3s; display: flex;
+  transition: color 0.2s, transform 0.35s; display: flex;
 }
+.widgetRefresh:hover { color: var(--pk-yellow); transform: rotate(180deg); }
 
-.widgetRefresh:hover { color: var(--pokemon-yellow); transform: rotate(180deg); }
+.widgetBody { padding: 18px 16px 16px; }
 
-.widgetBody { padding: 16px; }
-
-/* POD */
+/* ── POD — Featured Creature Panel ─── */
 .podSprite {
-  display: block; margin: 0 auto 10px;
-  width: 110px; height: 110px; object-fit: contain;
-  filter: drop-shadow(0 4px 20px rgba(255,203,5,0.2));
-  transition: filter 0.3s, transform 0.4s;
+  display: block; margin: 0 auto 12px;
+  width: 112px; height: 112px; object-fit: contain;
+  filter: drop-shadow(0 4px 24px rgba(255,203,5,0.2));
+  transition: filter 0.35s, transform 0.45s;
 }
 
 .widget:hover .podSprite {
-  transform: translateY(-6px);
-  filter: drop-shadow(0 8px 28px rgba(255,203,5,0.35));
+  transform: translateY(-8px);
+  filter: drop-shadow(0 10px 32px rgba(255,203,5,0.38));
 }
 
 .podName {
   text-align: center; font-family: var(--font-display);
-  font-size: 18px; font-weight: 700; color: var(--text-primary);
+  font-size: 19px; font-weight: 700; color: var(--text-primary);
   margin-bottom: 2px; text-transform: capitalize; letter-spacing: -0.02em;
 }
 
 .podNumber { text-align: center; font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
-.podTypes { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.podTypes { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
 
 .typeBadge {
-  font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+  font-size: 10px; font-weight: 700; padding: 3px 11px; border-radius: 20px;
   text-transform: capitalize; font-family: var(--font-display);
-  letter-spacing: 0.04em; color: white;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  letter-spacing: 0.05em; color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
 }
 
 .podStats {
   display: grid; grid-template-columns: 1fr 1fr 1fr;
-  gap: 6px; margin-bottom: 12px;
+  gap: 7px; margin-bottom: 14px;
 }
 
 .podStat {
   text-align: center;
-  background: rgba(30,41,59,0.6);
+  background: rgba(17,24,39,0.7);
   border: 1px solid rgba(255,203,5,0.1);
-  border-radius: 10px; padding: 6px 4px;
+  border-radius: 12px; padding: 8px 4px;
 }
 
 .podStatVal {
-  font-family: var(--font-display); font-size: 16px; font-weight: 700;
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
   color: var(--text-primary);
 }
 
 .podStatLabel {
   font-size: 9px; color: var(--text-muted);
-  text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1px;
+  text-transform: uppercase; letter-spacing: 0.07em; margin-top: 1px;
 }
 
+/* Gold glow CTA */
 .podViewBtn {
-  display: block; width: 100%; padding: 9px;
+  display: block; width: 100%; padding: 10px;
   background: linear-gradient(135deg, #FFCB05, #FF8C00);
-  border: none; border-radius: 12px; color: #0F172A;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px; color: #0F172A;
   font-size: 12px; font-weight: 800; text-align: center;
   text-decoration: none; font-family: var(--font-body);
-  transition: all 0.2s; cursor: pointer;
-  box-shadow: 0 4px 16px rgba(255,203,5,0.3);
+  box-shadow: 0 6px 20px rgba(255,203,5,0.32), 0 0 16px rgba(255,203,5,0.18);
+  transition: all 0.22s; cursor: pointer;
 }
 
 .podViewBtn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 0 20px rgba(255,203,5,0.4), 0 6px 20px rgba(255,203,5,0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(255,203,5,0.45), 0 0 22px rgba(255,203,5,0.28);
 }
 
-/* Forgotten Form */
+/* ── Forgotten Form — Mystery Discovery Module ─── */
 .forgottenFormImg {
-  display: block; margin: 0 auto 10px;
-  width: 88px; height: 88px; object-fit: contain;
-  filter: drop-shadow(0 4px 12px rgba(59,76,202,0.3));
+  display: block; margin: 0 auto 12px;
+  width: 90px; height: 90px; object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(59,76,202,0.45)) brightness(0.9) saturate(0.8);
+  transition: all 0.3s;
+}
+
+.widget:hover .forgottenFormImg {
+  filter: drop-shadow(0 6px 20px rgba(59,76,202,0.6)) brightness(1) saturate(1);
 }
 
 .forgottenFormName {
@@ -711,17 +755,23 @@
 .forgottenFormGame { text-align: center; font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
 .forgottenFormDesc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; text-align: center; margin-bottom: 12px; }
 
-/* Card of Day */
+/* ── Card of Day — Collector Showcase ─── */
 .codCard {
-  background: rgba(30,41,59,0.6);
-  border-radius: 12px; overflow: hidden; margin-bottom: 12px;
+  background: linear-gradient(145deg, #1E293B, #111827);
+  border-radius: 14px; overflow: hidden; margin-bottom: 12px;
   aspect-ratio: 2.5/3.5;
   display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(255,203,5,0.1);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,203,5,0.12);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5), inset 0 0 10px rgba(59,76,202,0.08);
+  transition: all 0.3s;
+}
+
+.widget:hover .codCard {
+  box-shadow: 0 0 20px rgba(255,203,5,0.15), 0 10px 32px rgba(0,0,0,0.6);
 }
 
 .codCardImg { width: 100%; height: 100%; object-fit: contain; }
+
 .codCardName {
   font-family: var(--font-display); font-size: 15px; font-weight: 700;
   color: var(--text-primary); margin-bottom: 2px;
@@ -730,7 +780,7 @@
 
 /* Skeleton */
 .skeleton {
-  background: linear-gradient(90deg, #1e293b 25%, #263548 50%, #1e293b 75%);
+  background: linear-gradient(90deg, #111827 25%, #1E293B 50%, #111827 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 8px;
@@ -741,39 +791,36 @@
 .skeletonText { height: 13px; margin-bottom: 8px; }
 .skeletonSpriteCircle { width: 108px; height: 108px; border-radius: 50%; margin: 0 auto 10px; }
 
-/* Video modal */
+/* ─── VIDEO MODAL ─────────────────────────────────────────── */
 .videoModal {
   position: fixed; inset: 0;
-  background: rgba(0,0,0,0.88);
+  background: rgba(2,6,23,0.92);
   z-index: 1000;
   display: flex; align-items: center; justify-content: center;
-  padding: 20px; backdrop-filter: blur(4px);
+  padding: 20px; backdrop-filter: blur(8px);
 }
 
 .videoModalInner { width: 100%; max-width: 960px; position: relative; }
 
 .videoModalClose {
-  position: absolute; top: -44px; right: 0;
-  background: rgba(255,203,5,0.1);
-  border: 1px solid rgba(255,203,5,0.3);
-  color: var(--pokemon-yellow); font-size: 13px;
-  padding: 6px 14px; border-radius: 10px;
-  cursor: pointer; font-family: var(--font-body);
-  font-weight: 600; transition: all 0.2s;
+  position: absolute; top: -46px; right: 0;
+  background: rgba(255,203,5,0.08);
+  border: 1px solid rgba(255,203,5,0.28);
+  color: var(--pk-yellow); font-size: 13px;
+  padding: 7px 16px; border-radius: 10px;
+  cursor: pointer; font-family: var(--font-body); font-weight: 600;
+  transition: all 0.2s;
 }
-
-.videoModalClose:hover { background: rgba(255,203,5,0.2); }
+.videoModalClose:hover { background: rgba(255,203,5,0.16); }
 
 .videoIframe {
   width: 100%; aspect-ratio: 16/9;
-  border-radius: 16px; border: 2px solid rgba(255,203,5,0.2);
-  box-shadow: 0 0 40px rgba(255,203,5,0.15);
+  border-radius: 18px; border: 1px solid rgba(255,203,5,0.2);
+  box-shadow: 0 0 50px rgba(255,203,5,0.12), 0 0 100px rgba(59,76,202,0.15);
 }
 
 /* ─── RESPONSIVE ──────────────────────────────────────────── */
-@media (max-width: 1280px) {
-  .portal { grid-template-columns: 240px 1fr 268px; }
-}
+@media (max-width: 1280px) { .portal { grid-template-columns: 240px 1fr 272px; } }
 
 @media (max-width: 1024px) {
   .portal { grid-template-columns: 1fr; }
