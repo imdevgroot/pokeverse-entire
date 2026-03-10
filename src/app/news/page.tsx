@@ -24,17 +24,17 @@ export default function NewsPage() {
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 24px 60px" }}>
       <div style={{ marginBottom: 24 }}>
         <Link href="/" style={{ color: "#e3350d", fontSize: 12, textDecoration: "none" }}>Home</Link>
-        <span style={{ color: "#d8ddf0", margin: "0 6px" }}>/</span>
-        <span style={{ color: "#6b7caa", fontSize: 12 }}>News</span>
+        <span style={{ color: "#2e333d", margin: "0 6px" }}>/</span>
+        <span style={{ color: "#8896aa", fontSize: 12 }}>News</span>
       </div>
 
-      <h1 style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 700, color: "#111827", marginBottom: 24, letterSpacing: "-0.02em" }}>
+      <h1 style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 700, color: "#f1f5f9", marginBottom: 24, letterSpacing: "-0.02em" }}>
         Latest News
       </h1>
 
       {/* Featured article */}
       <Link href={`/news/${featured.slug}`} style={{ display: "block", textDecoration: "none", marginBottom: 28 }}>
-        <div style={{ background: "#ffffff", border: "1px solid #1e2d42", borderRadius: 14, overflow: "hidden", transition: "border-color 0.2s" }}>
+        <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 14, overflow: "hidden", transition: "border-color 0.2s" }}>
           {featured.hero && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={featured.hero} alt={featured.title} style={{ width: "100%", aspectRatio: "21/9", objectFit: "cover", display: "block" }} />
@@ -44,8 +44,8 @@ export default function NewsPage() {
               <span style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: TAG_COLORS[featured.tag] ?? "#e3350d", background: `${TAG_COLORS[featured.tag] ?? "#e3350d"}18`, padding: "3px 8px", borderRadius: 4, fontFamily: "var(--font-display)" }}>{featured.tag}</span>
               <span style={{ fontSize: 11, color: "#4a5568" }}>{featured.date}</span>
             </div>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700, color: "#111827", marginBottom: 8, letterSpacing: "-0.02em" }}>{featured.title}</div>
-            <div style={{ fontSize: 13, color: "#4b5577", lineHeight: 1.6 }}>{featured.desc}</div>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700, color: "#f1f5f9", marginBottom: 8, letterSpacing: "-0.02em" }}>{featured.title}</div>
+            <div style={{ fontSize: 13, color: "#8896aa", lineHeight: 1.6 }}>{featured.desc}</div>
           </div>
         </div>
       </Link>
@@ -54,7 +54,7 @@ export default function NewsPage() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 12 }}>
         {rest.map((article) => (
           <Link key={article.slug} href={`/news/${article.slug}`} style={{ display: "block", textDecoration: "none" }}>
-            <div style={{ background: "#ffffff", border: "1px solid #1e2d42", borderRadius: 10, overflow: "hidden", height: "100%", transition: "border-color 0.2s", display: "flex", flexDirection: "column" }}>
+            <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 10, overflow: "hidden", height: "100%", transition: "border-color 0.2s", display: "flex", flexDirection: "column" }}>
               {article.hero && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={article.hero} alt={article.title} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
@@ -69,8 +69,8 @@ export default function NewsPage() {
                   <span style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: TAG_COLORS[article.tag] ?? "#e3350d", fontFamily: "var(--font-display)" }}>{article.tag}</span>
                   <span style={{ fontSize: 10, color: "#4a5568" }}>{article.date}</span>
                 </div>
-                <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "#111827", marginBottom: 6, lineHeight: 1.3 }}>{article.title}</div>
-                <div style={{ fontSize: 12, color: "#4b5577", lineHeight: 1.5 }}>{article.desc}</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "#f1f5f9", marginBottom: 6, lineHeight: 1.3 }}>{article.title}</div>
+                <div style={{ fontSize: 12, color: "#8896aa", lineHeight: 1.5 }}>{article.desc}</div>
               </div>
             </div>
           </Link>

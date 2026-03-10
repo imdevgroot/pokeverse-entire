@@ -89,10 +89,10 @@ export default function PokeopiaPage() {
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 24px 60px" }}>
       {/* Breadcrumb */}
-      <div style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12, color: "#4b5577", marginBottom: 24 }}>
+      <div style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12, color: "#8896aa", marginBottom: 24 }}>
         <Link href="/" style={{ color: "#e3350d", textDecoration: "none" }}>Home</Link>
-        <span style={{ color: "#d8ddf0" }}>/</span>
-        <span style={{ color: "#6b7caa" }}>Pokemon Pokopia</span>
+        <span style={{ color: "#2e333d" }}>/</span>
+        <span style={{ color: "#8896aa" }}>Pokemon Pokopia</span>
       </div>
 
       {/* Hero */}
@@ -103,21 +103,21 @@ export default function PokeopiaPage() {
         <div style={{ position: "absolute", inset: 0, padding: "32px 36px", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 12 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${ASSETS}/index/logo-pokopia.png`} alt="Pokemon Pokopia" style={{ width: 260, height: "auto" }} />
-          <p style={{ fontSize: 13, color: "#6b7caa", lineHeight: 1.6, maxWidth: 500, margin: 0 }}>
+          <p style={{ fontSize: 13, color: "#8896aa", lineHeight: 1.6, maxWidth: 500, margin: 0 }}>
             Savor the slow life with a relaxing life simulation game devoted to crafting, creating, and building. Play as a Ditto and build a new life with Pokemon — from the ground up.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <div style={{ background: "#ffffff", border: "1px solid #1e2d42", borderRadius: 8, padding: "8px 14px" }}>
-              <div style={{ fontSize: 9, color: "#4b5577", textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-display)", marginBottom: 2 }}>Platform</div>
-              <div style={{ fontSize: 12, color: "#111827", fontWeight: 600 }}>Nintendo Switch</div>
+            <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 8, padding: "8px 14px" }}>
+              <div style={{ fontSize: 9, color: "#8896aa", textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-display)", marginBottom: 2 }}>Platform</div>
+              <div style={{ fontSize: 12, color: "#f1f5f9", fontWeight: 600 }}>Nintendo Switch</div>
             </div>
-            <div style={{ background: "#ffffff", border: "1px solid #1e2d42", borderRadius: 8, padding: "8px 14px" }}>
-              <div style={{ fontSize: 9, color: "#4b5577", textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-display)", marginBottom: 2 }}>Status</div>
+            <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 8, padding: "8px 14px" }}>
+              <div style={{ fontSize: 9, color: "#8896aa", textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-display)", marginBottom: 2 }}>Status</div>
               <div style={{ fontSize: 12, color: "#4ade80", fontWeight: 600 }}>Available Now</div>
             </div>
-            <div style={{ background: "#ffffff", border: "1px solid #1e2d42", borderRadius: 8, padding: "8px 14px" }}>
-              <div style={{ fontSize: 9, color: "#4b5577", textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-display)", marginBottom: 2 }}>Developer</div>
-              <div style={{ fontSize: 12, color: "#111827", fontWeight: 600 }}>Game Freak x KOEI TECMO</div>
+            <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 8, padding: "8px 14px" }}>
+              <div style={{ fontSize: 9, color: "#8896aa", textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "var(--font-display)", marginBottom: 2 }}>Developer</div>
+              <div style={{ fontSize: 12, color: "#f1f5f9", fontWeight: 600 }}>Game Freak x KOEI TECMO</div>
             </div>
           </div>
         </div>
@@ -125,12 +125,12 @@ export default function PokeopiaPage() {
 
       {/* Features */}
       <div style={{ marginBottom: 40 }}>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#111827", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Game Features</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Game Features</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 12 }}>
           {FEATURES.map((f) => (
-            <div key={f.title} style={{ background: "#ffffff", border: "1px solid #1e2d42", borderRadius: 10, padding: "16px" }}>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "#111827", marginBottom: 6 }}>{f.title}</div>
-              <div style={{ fontSize: 12, color: "#4b5577", lineHeight: 1.6 }}>{f.desc}</div>
+            <div key={f.title} style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 10, padding: "16px" }}>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "#f1f5f9", marginBottom: 6 }}>{f.title}</div>
+              <div style={{ fontSize: 12, color: "#8896aa", lineHeight: 1.6 }}>{f.desc}</div>
             </div>
           ))}
         </div>
@@ -138,7 +138,7 @@ export default function PokeopiaPage() {
 
       {/* Screenshots gallery */}
       <div style={{ marginBottom: 40 }}>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#111827", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Screenshots</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Screenshots</h2>
         <div style={{ position: "relative", borderRadius: 12, overflow: "hidden", border: "1px solid #1e2d42", marginBottom: 10 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={GALLERY[activeGallery]} alt={`Screenshot ${activeGallery + 1}`} style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
@@ -159,13 +159,13 @@ export default function PokeopiaPage() {
 
       {/* Pokemon Characters */}
       <div style={{ marginBottom: 40 }}>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#111827", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Pokemon Residents</h2>
-        <p style={{ fontSize: 13, color: "#4b5577", lineHeight: 1.6, marginBottom: 20 }}>Meet some of the extraordinary Pokemon you might encounter as you work to make your world a better place.</p>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Pokemon Residents</h2>
+        <p style={{ fontSize: 13, color: "#8896aa", lineHeight: 1.6, marginBottom: 20 }}>Meet some of the extraordinary Pokemon you might encounter as you work to make your world a better place.</p>
 
         {/* Selector */}
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
           {CHARACTERS.map((c, i) => (
-            <button key={c.name} onClick={() => setActiveChar(i)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", background: activeChar === i ? "rgba(52,211,153,0.1)" : "#ffffff", border: `1px solid ${activeChar === i ? "#34d399" : "#d8ddf0"}`, borderRadius: 8, cursor: "pointer", color: activeChar === i ? "#34d399" : "#6b7caa", fontSize: 13, fontWeight: 600, fontFamily: "var(--font-body)", transition: "all 0.15s" }}>
+            <button key={c.name} onClick={() => setActiveChar(i)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", background: activeChar === i ? "rgba(52,211,153,0.1)" : "#1a1d22", border: `1px solid ${activeChar === i ? "#34d399" : "#2e333d"}`, borderRadius: 8, cursor: "pointer", color: activeChar === i ? "#34d399" : "#8896aa", fontSize: 13, fontWeight: 600, fontFamily: "var(--font-body)", transition: "all 0.15s" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={c.sprite} alt={c.basePokemon} style={{ width: 24, height: 24, objectFit: "contain" }} />
               {c.name}
@@ -174,16 +174,16 @@ export default function PokeopiaPage() {
         </div>
 
         {/* Selected character detail */}
-        <div style={{ display: "grid", gridTemplateColumns: char.art ? "200px 1fr" : "1fr", gap: 20, background: "#ffffff", border: "1px solid #1e2d42", borderRadius: 12, overflow: "hidden" }}>
+        <div style={{ display: "grid", gridTemplateColumns: char.art ? "200px 1fr" : "1fr", gap: 20, background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 12, overflow: "hidden" }}>
           {char.art && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={char.art} alt={char.name} style={{ width: "100%", objectFit: "cover" }} />
           )}
           <div style={{ padding: "20px 24px" }}>
             <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#34d399", marginBottom: 6, fontFamily: "var(--font-display)" }}>{char.role}</div>
-            <h3 style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700, color: "#111827", marginBottom: 4, letterSpacing: "-0.02em" }}>{char.name}</h3>
-            <div style={{ fontSize: 11, color: "#4b5577", marginBottom: 12 }}>Based on: {char.basePokemon}</div>
-            <p style={{ fontSize: 13, color: "#6b7caa", lineHeight: 1.7, marginBottom: 16 }}>{char.desc}</p>
+            <h3 style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700, color: "#f1f5f9", marginBottom: 4, letterSpacing: "-0.02em" }}>{char.name}</h3>
+            <div style={{ fontSize: 11, color: "#8896aa", marginBottom: 12 }}>Based on: {char.basePokemon}</div>
+            <p style={{ fontSize: 13, color: "#8896aa", lineHeight: 1.7, marginBottom: 16 }}>{char.desc}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 8 }}>
               {char.screenshots.map((src, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -196,7 +196,7 @@ export default function PokeopiaPage() {
 
       {/* Official trailer */}
       <div>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#111827", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Official Trailer</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Official Trailer</h2>
         <div style={{ position: "relative", borderRadius: 12, overflow: "hidden", border: "1px solid #1e2d42", cursor: "pointer" }} onClick={() => setTrailerOpen(true)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="https://img.youtube.com/vi/-zpr21HzJ9Q/maxresdefault.jpg" alt="Pokemon Pokopia Trailer" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />

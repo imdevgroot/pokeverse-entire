@@ -5,26 +5,27 @@
 }
 
 :root {
-  /* ── LIGHT / EDITORIAL PALETTE ────────────────────────── */
-  --bg-primary:    #f2f4fb;   /* soft blue-grey page bg */
-  --bg-surface:    #ffffff;   /* white cards */
-  --bg-raised:     #eaeef9;   /* slightly elevated / tag bg */
-  --bg-card:       #ffffff;
-  --bg-card-hover: #f7f8ff;
-  --border:        #d8ddf0;
-  --border-light:  #e6eaf8;
+  /* ── CHARCOAL DARK PALETTE ─────────────────────────────── */
+  /* Deep neutral charcoal — no navy, no purple. Like Spotify/YouTube. */
+  --bg-primary:    #111316;   /* near-black neutral charcoal */
+  --bg-surface:    #1a1d22;   /* card surface */
+  --bg-raised:     #22262e;   /* elevated element */
+  --bg-card:       #1a1d22;
+  --bg-card-hover: #22262e;
+  --border:        #2e333d;
+  --border-light:  #252930;
 
   --accent:        #e3350d;   /* Pokemon red — primary */
-  --accent-hover:  #c42b09;
+  --accent-hover:  #ff4422;
   --accent-gold:   #f5a623;   /* warm gold */
-  --accent-blue:   #3b4cca;   /* Pokemon blue */
-  --accent-teal:   #10b981;   /* success green */
-  --accent-pink:   #ec4899;
-  --accent-cyan:   #06b6d4;
+  --accent-blue:   #60a5fa;   /* soft blue for info */
+  --accent-teal:   #10b981;   /* success */
+  --accent-pink:   #f472b6;
+  --accent-cyan:   #22d3ee;
 
-  --text-primary:   #111827;
-  --text-secondary: #4b5577;
-  --text-muted:     #9ba8c8;
+  --text-primary:   #f1f5f9;
+  --text-secondary: #8896aa;
+  --text-muted:     #454e5e;
 
   --success: #10b981;
 
@@ -32,11 +33,11 @@
   --font-body: 'DM Sans', sans-serif;
 
   /* Game colors */
-  --color-ww:       #3b4cca;
+  --color-ww:       #60a5fa;
   --color-pokeopia: #10b981;
   --color-frlg:     #e3350d;
   --color-horizons: #f5a623;
-  --color-tcg:      #8b5cf6;
+  --color-tcg:      #a78bfa;
 }
 
 html {
@@ -106,9 +107,9 @@ main {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #eaeef9; }
-::-webkit-scrollbar-thumb { background: #c0c8e4; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #a0aac8; }
+::-webkit-scrollbar-track { background: #0e1014; }
+::-webkit-scrollbar-thumb { background: #2e333d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3e4452; }
 
 /* Animations */
 @keyframes spin {
