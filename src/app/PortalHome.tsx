@@ -612,7 +612,7 @@ export default function PortalHome() {
                 <Link href={`/pokemon/${pod.id}`} className={styles.podViewBtn}>View in Pokedex</Link>
               </>
             ) : (
-              <div style={{ textAlign: "center", color: "#8896aa", fontSize: 13 }}>Failed to load</div>
+              <div style={{ textAlign: "center", color: "#94A3B8", fontSize: 13 }}>Failed to load</div>
             )}
           </div>
         </div>
@@ -624,7 +624,7 @@ export default function PortalHome() {
           </div>
           <div className={styles.widgetBody}>
             <div style={{ textAlign: "center", padding: "20px 0" }}>
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2e333d" strokeWidth="1.5" style={{ display: "block", margin: "0 auto 12px" }}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,203,5,0.15)" strokeWidth="1.5" style={{ display: "block", margin: "0 auto 12px" }}>
                 <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
               <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "var(--text-primary)", marginBottom: 6 }}>Database Coming Soon</div>

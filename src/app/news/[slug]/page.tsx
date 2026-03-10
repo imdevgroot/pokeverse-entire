@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 const TAG_COLORS: Record<string, string> = {
-  "Winds & Waves": "#e3350d",
+  "Winds & Waves": "#FFCB05",
   "TCG": "#a78bfa",
   "Horizons": "#f87171",
   "FireRed / LeafGreen": "#fb923c",
@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const article = getArticle(slug);
   if (!article) notFound();
 
-  const tagColor = TAG_COLORS[article.tag] ?? "#e3350d";
+  const tagColor = TAG_COLORS[article.tag] ?? "#FFCB05";
   const related = NEWS_ARTICLES.filter((a) => a.slug !== slug && a.tag === article.tag).slice(0, 3);
   const more = NEWS_ARTICLES.filter((a) => a.slug !== slug && a.tag !== article.tag).slice(0, 3 - related.length);
   const sidebar = [...related, ...more];
@@ -39,12 +39,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 24px 60px" }}>
       {/* Breadcrumb */}
-      <div style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12, color: "#8896aa", marginBottom: 24 }}>
-        <Link href="/" style={{ color: "#e3350d", textDecoration: "none" }}>Home</Link>
-        <span style={{ color: "#2e333d" }}>/</span>
-        <Link href="/news" style={{ color: "#e3350d", textDecoration: "none" }}>News</Link>
-        <span style={{ color: "#2e333d" }}>/</span>
-        <span style={{ color: "#8896aa", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 300 }}>{article.title}</span>
+      <div style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12, color: "#94A3B8", marginBottom: 24 }}>
+        <Link href="/" style={{ color: "#FFCB05", textDecoration: "none" }}>Home</Link>
+        <span style={{ color: "rgba(255,203,5,0.15)" }}>/</span>
+        <Link href="/news" style={{ color: "#FFCB05", textDecoration: "none" }}>News</Link>
+        <span style={{ color: "rgba(255,203,5,0.15)" }}>/</span>
+        <span style={{ color: "#94A3B8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 300 }}>{article.title}</span>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 280px", gap: 28, alignItems: "start" }}>
@@ -57,7 +57,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
 
           {/* Title */}
-          <h1 style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, lineHeight: 1.2, letterSpacing: "-0.03em" }}>{article.title}</h1>
+          <h1 style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 700, color: "#F8FAFC", marginBottom: 16, lineHeight: 1.2, letterSpacing: "-0.03em" }}>{article.title}</h1>
 
           {/* Hero */}
           {article.hero && (
@@ -66,9 +66,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           )}
 
           {/* Body */}
-          <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 12, padding: "24px 28px", marginBottom: 20 }}>
+          <div style={{ background: "#1E293B", border: "1px solid #1e2d42", borderRadius: 12, padding: "24px 28px", marginBottom: 20 }}>
             {article.content.split("\n\n").map((para, i) => (
-              <p key={i} style={{ fontSize: 14, color: "#8896aa", lineHeight: 1.8, marginBottom: 16, margin: i === article.content.split("\n\n").length - 1 ? 0 : undefined }}>{para}</p>
+              <p key={i} style={{ fontSize: 14, color: "#94A3B8", lineHeight: 1.8, marginBottom: 16, margin: i === article.content.split("\n\n").length - 1 ? 0 : undefined }}>{para}</p>
             ))}
           </div>
 
@@ -78,7 +78,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: tagColor, marginBottom: 10, fontFamily: "var(--font-display)" }}>Related</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 {article.relatedLinks.map((l) => (
-                  <Link key={l.href} href={l.href} style={{ fontSize: 13, color: "#8896aa", textDecoration: "none", display: "flex", alignItems: "center", gap: 6, transition: "color 0.15s" }}>
+                  <Link key={l.href} href={l.href} style={{ fontSize: 13, color: "#94A3B8", textDecoration: "none", display: "flex", alignItems: "center", gap: 6, transition: "color 0.15s" }}>
                     <span style={{ color: tagColor, fontSize: 10 }}>→</span> {l.label}
                   </Link>
                 ))}
@@ -89,17 +89,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         {/* Sidebar */}
         <div style={{ display: "flex", flexDirection: "column", gap: 12, position: "sticky", top: 20 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8896aa", paddingBottom: 8, borderBottom: "1px solid #1e2d42", fontFamily: "var(--font-display)" }}>More Articles</div>
+          <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#94A3B8", paddingBottom: 8, borderBottom: "1px solid #1e2d42", fontFamily: "var(--font-display)" }}>More Articles</div>
           {sidebar.map((a) => (
             <Link key={a.slug} href={`/news/${a.slug}`} style={{ display: "block", textDecoration: "none" }}>
-              <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 8, padding: "12px 14px", transition: "border-color 0.2s" }}>
-                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: TAG_COLORS[a.tag] ?? "#e3350d", marginBottom: 4, fontFamily: "var(--font-display)" }}>{a.tag}</div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: "#f1f5f9", lineHeight: 1.3, marginBottom: 4, fontFamily: "var(--font-display)" }}>{a.title}</div>
+              <div style={{ background: "#1E293B", border: "1px solid #1e2d42", borderRadius: 8, padding: "12px 14px", transition: "border-color 0.2s" }}>
+                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: TAG_COLORS[a.tag] ?? "#FFCB05", marginBottom: 4, fontFamily: "var(--font-display)" }}>{a.tag}</div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: "#F8FAFC", lineHeight: 1.3, marginBottom: 4, fontFamily: "var(--font-display)" }}>{a.title}</div>
                 <div style={{ fontSize: 11, color: "#4a5568" }}>{a.date}</div>
               </div>
             </Link>
           ))}
-          <Link href="/news" style={{ display: "block", textAlign: "center", padding: "10px", background: "transparent", border: "1px solid #1e2d42", borderRadius: 8, fontSize: 12, color: "#8896aa", textDecoration: "none", fontFamily: "var(--font-body)", transition: "all 0.2s" }}>
+          <Link href="/news" style={{ display: "block", textAlign: "center", padding: "10px", background: "transparent", border: "1px solid #1e2d42", borderRadius: 8, fontSize: 12, color: "#94A3B8", textDecoration: "none", fontFamily: "var(--font-body)", transition: "all 0.2s" }}>
             All News →
           </Link>
         </div>

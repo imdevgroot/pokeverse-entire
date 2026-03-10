@@ -31,9 +31,9 @@ export default function FRLGPage() {
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 24px 60px" }}>
       {/* Breadcrumb */}
-      <div style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12, color: "#8896aa", marginBottom: 24 }}>
-        <Link href="/" style={{ color: "#e3350d", textDecoration: "none" }}>Home</Link>
-        <span style={{ color: "#2e333d" }}>/</span>
+      <div style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 12, color: "#94A3B8", marginBottom: 24 }}>
+        <Link href="/" style={{ color: "#FFCB05", textDecoration: "none" }}>Home</Link>
+        <span style={{ color: "rgba(255,203,5,0.15)" }}>/</span>
         <span>FireRed &amp; LeafGreen</span>
       </div>
 
@@ -42,10 +42,10 @@ export default function FRLGPage() {
         <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.14em", color: "#4ade80", marginBottom: 8, fontFamily: "var(--font-display)" }}>
           Available Now — Nintendo eShop
         </div>
-        <h1 style={{ fontFamily: "var(--font-display)", fontSize: 36, fontWeight: 700, color: "#f1f5f9", margin: 0, letterSpacing: "-0.03em", lineHeight: 1.1 }}>
+        <h1 style={{ fontFamily: "var(--font-display)", fontSize: 36, fontWeight: 700, color: "#F8FAFC", margin: 0, letterSpacing: "-0.03em", lineHeight: 1.1 }}>
           Pokemon FireRed &amp; LeafGreen
         </h1>
-        <p style={{ fontSize: 13, color: "#8896aa", marginTop: 8, lineHeight: 1.6, maxWidth: 620 }}>
+        <p style={{ fontSize: 13, color: "#94A3B8", marginTop: 8, lineHeight: 1.6, maxWidth: 620 }}>
           The classic Kanto remakes are back on Nintendo Switch. Released February 27, 2026 as a surprise drop during the 30th Anniversary Pokemon Presents broadcast.
         </p>
       </div>
@@ -54,14 +54,14 @@ export default function FRLGPage() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 36 }}>
 
         {/* FireRed card */}
-        <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <div style={{ background: "#1E293B", border: "1px solid #1e2d42", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column" }}>
           <div style={{ background: "linear-gradient(135deg, #7c1d00 0%, #c23b0a 50%, #e85d04 100%)", padding: "28px 24px 0", display: "flex", justifyContent: "center" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/firered-cover.png" alt="Pokemon FireRed Version" style={{ width: 160, height: "auto", display: "block", borderRadius: 4, boxShadow: "0 8px 32px rgba(0,0,0,0.6)" }} />
           </div>
           <div style={{ padding: "20px" }}>
             <div style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 700, color: "#f87171", marginBottom: 4 }}>FireRed Version</div>
-            <div style={{ fontSize: 12, color: "#8896aa", lineHeight: 1.6, marginBottom: 14 }}>
+            <div style={{ fontSize: 12, color: "#94A3B8", lineHeight: 1.6, marginBottom: 14 }}>
               The red path. Features Charizard on the cover and a unique set of version-exclusive Pokemon including Growlithe, Ekans, and Electabuzz.
             </div>
             <button
@@ -75,14 +75,14 @@ export default function FRLGPage() {
         </div>
 
         {/* LeafGreen card */}
-        <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <div style={{ background: "#1E293B", border: "1px solid #1e2d42", borderRadius: 16, overflow: "hidden", display: "flex", flexDirection: "column" }}>
           <div style={{ background: "linear-gradient(135deg, #064e3b 0%, #15803d 50%, #4ade80 100%)", padding: "28px 24px 0", display: "flex", justifyContent: "center" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/leafgreen-cover.png" alt="Pokemon LeafGreen Version" style={{ width: 160, height: "auto", display: "block", borderRadius: 4, boxShadow: "0 8px 32px rgba(0,0,0,0.6)" }} />
           </div>
           <div style={{ padding: "20px" }}>
             <div style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 700, color: "#4ade80", marginBottom: 4 }}>LeafGreen Version</div>
-            <div style={{ fontSize: 12, color: "#8896aa", lineHeight: 1.6, marginBottom: 14 }}>
+            <div style={{ fontSize: 12, color: "#94A3B8", lineHeight: 1.6, marginBottom: 14 }}>
               The green path. Features Venusaur on the cover with its own exclusive roster including Vulpix, Bellsprout, Slowpoke, and Magmar.
             </div>
             <button
@@ -97,7 +97,7 @@ export default function FRLGPage() {
       </div>
 
       {/* Key info strip */}
-      <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 12, padding: "16px 24px", marginBottom: 36, display: "flex", gap: 0, flexWrap: "wrap" }}>
+      <div style={{ background: "#1E293B", border: "1px solid #1e2d42", borderRadius: 12, padding: "16px 24px", marginBottom: 36, display: "flex", gap: 0, flexWrap: "wrap" }}>
         {[
           { label: "Released", val: "Feb 27, 2026" },
           { label: "Platform", val: "Nintendo Switch" },
@@ -107,15 +107,15 @@ export default function FRLGPage() {
           { label: "Occasion", val: "30th Anniversary" },
         ].map((item, i, arr) => (
           <div key={item.label} style={{ flex: "1 1 130px", padding: "8px 16px", borderRight: i < arr.length - 1 ? "1px solid #1e2d42" : "none" }}>
-            <div style={{ fontSize: 9, textTransform: "uppercase", letterSpacing: "0.1em", color: "#8896aa", marginBottom: 3, fontFamily: "var(--font-display)" }}>{item.label}</div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: "#f1f5f9" }}>{item.val}</div>
+            <div style={{ fontSize: 9, textTransform: "uppercase", letterSpacing: "0.1em", color: "#94A3B8", marginBottom: 3, fontFamily: "var(--font-display)" }}>{item.label}</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "#F8FAFC" }}>{item.val}</div>
           </div>
         ))}
       </div>
 
       {/* Screenshots */}
       <div style={{ marginBottom: 36 }}>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Screenshots</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#F8FAFC", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Screenshots</h2>
         <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: 10 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${FRLG_BASE}/01.png`} alt="Screenshot 1" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", borderRadius: 10, border: "1px solid #1e2d42", display: "block", gridRow: "1 / span 2" }} />
@@ -130,13 +130,13 @@ export default function FRLGPage() {
 
       {/* Choose your starter */}
       <div style={{ marginBottom: 36 }}>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Choose Your Starter</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#F8FAFC", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Choose Your Starter</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
           {STARTERS.map((s) => (
-            <div key={s.name} style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 12, padding: "20px 16px", textAlign: "center", transition: "all 0.2s", cursor: "default" }}>
+            <div key={s.name} style={{ background: "#1E293B", border: "1px solid #1e2d42", borderRadius: 12, padding: "20px 16px", textAlign: "center", transition: "all 0.2s", cursor: "default" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${s.id}.png`} alt={s.name} style={{ width: 80, height: 80, objectFit: "contain", display: "block", margin: "0 auto 10px", filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.4))" }} />
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 700, color: "#f1f5f9", marginBottom: 4 }}>{s.name}</div>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 700, color: "#F8FAFC", marginBottom: 4 }}>{s.name}</div>
               <div style={{ fontSize: 11, fontWeight: 600, color: s.typeColor }}>{s.type}</div>
             </div>
           ))}
@@ -145,12 +145,12 @@ export default function FRLGPage() {
 
       {/* Features */}
       <div style={{ marginBottom: 36 }}>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Features</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#F8FAFC", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Features</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 12 }}>
           {FEATURES.map((f) => (
-            <div key={f.title} style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 10, padding: "16px" }}>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "#f1f5f9", marginBottom: 6 }}>{f.title}</div>
-              <div style={{ fontSize: 12, color: "#8896aa", lineHeight: 1.6 }}>{f.desc}</div>
+            <div key={f.title} style={{ background: "#1E293B", border: "1px solid #1e2d42", borderRadius: 10, padding: "16px" }}>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "#F8FAFC", marginBottom: 6 }}>{f.title}</div>
+              <div style={{ fontSize: 12, color: "#94A3B8", lineHeight: 1.6 }}>{f.desc}</div>
             </div>
           ))}
         </div>
@@ -158,7 +158,7 @@ export default function FRLGPage() {
 
       {/* Version exclusives */}
       <div style={{ marginBottom: 36 }}>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#f1f5f9", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Version Exclusives</h2>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#F8FAFC", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Version Exclusives</h2>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           <div style={{ background: "#1a0a0a", border: "1px solid #3a1a1a", borderRadius: 10, padding: "16px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
@@ -188,9 +188,9 @@ export default function FRLGPage() {
       </div>
 
       {/* About */}
-      <div style={{ background: "#1a1d22", border: "1px solid #1e2d42", borderRadius: 12, padding: "20px 24px" }}>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 700, color: "#f1f5f9", marginBottom: 12 }}>About These Re-Releases</h2>
-        <p style={{ fontSize: 13, color: "#8896aa", lineHeight: 1.75, margin: 0 }}>
+      <div style={{ background: "#1E293B", border: "1px solid #1e2d42", borderRadius: 12, padding: "20px 24px" }}>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 700, color: "#F8FAFC", marginBottom: 12 }}>About These Re-Releases</h2>
+        <p style={{ fontSize: 13, color: "#94A3B8", lineHeight: 1.75, margin: 0 }}>
           Pokemon FireRed Version and Pokemon LeafGreen Version were surprise-released on Nintendo Switch on February 27th, 2026, following the conclusion of the Pokemon Presents broadcast celebrating the franchise&apos;s 30th anniversary. Available exclusively as Nintendo eShop downloads, these classic remakes of Pokemon Red and Pokemon Green — originally released for Game Boy Advance in 2004 — bring the full Kantonian adventure to a modern platform. Whether you explored Kanto over 20 years ago or are picking it up for the first time, the region that started everything is back.
         </p>
       </div>
