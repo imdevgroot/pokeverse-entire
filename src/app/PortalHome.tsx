@@ -623,12 +623,13 @@ export default function PortalHome() {
             <span className={styles.widgetTitle}>Forgotten Form of the Day</span>
           </div>
           <div className={styles.widgetBody}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={forgottenForm.sprite} alt={forgottenForm.name} className={styles.forgottenFormImg} />
-            <div className={styles.forgottenFormName}>{forgottenForm.name}</div>
-            <div className={styles.forgottenFormGame}>{forgottenForm.game}</div>
-            <div className={styles.forgottenFormDesc}>{forgottenForm.desc}</div>
-            <Link href={`/pokemon/${forgottenForm.id}`} className={styles.podViewBtn}>View Pokemon</Link>
+            <div style={{ textAlign: "center", padding: "20px 0" }}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1e2d42" strokeWidth="1.5" style={{ display: "block", margin: "0 auto 12px" }}>
+                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <div style={{ fontFamily: "var(--font-display)", fontSize: 14, fontWeight: 700, color: "var(--text-primary)", marginBottom: 6 }}>Database Coming Soon</div>
+              <div style={{ fontSize: 11, color: "var(--text-secondary)", lineHeight: 1.6 }}>A curated database of forgotten forms is being built. Check back soon.</div>
+            </div>
           </div>
         </div>
 
