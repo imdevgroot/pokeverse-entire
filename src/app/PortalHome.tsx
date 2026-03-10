@@ -465,20 +465,17 @@ export default function PortalHome() {
             ))}
           </div>
 
-          {/* Pikachu forms */}
-          <div style={{ marginBottom: 12 }}>
-            <div className={styles.subSectionLabel}>Special Pikachu Forms</div>
-            <div className={styles.formStrip}>
-              {PIKACHU_FORMS.map((f) => (
-                <div key={f.name} className={styles.formCard}>
-                  <div className={styles.formCardImgWell}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={f.sprite} alt={f.name} className={styles.formCardImg} />
-                  </div>
-                  <div className={styles.formCardName}>{f.name}</div>
-                </div>
-              ))}
-            </div>
+          {/* Starters group showcase */}
+          <div style={{ marginBottom: 16 }}>
+            <div className={styles.subSectionLabel}>Meet the Starters</div>
+            <Link href="/winds-waves#starters" className={styles.startersGroupCard}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/ww-starters-group.jpg" alt="Browt, Pombon, and Gecqua" className={styles.startersGroupImg} />
+              <div className={styles.startersGroupOverlay}>
+                <div className={styles.startersGroupTitle}>Browt · Pombon · Gecqua</div>
+                <div className={styles.startersGroupSub}>Choose your first partner Pokemon</div>
+              </div>
+            </Link>
           </div>
 
           {/* Characters */}

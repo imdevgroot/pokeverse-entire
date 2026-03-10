@@ -149,7 +149,7 @@ export default function WindsWavesClient() {
 
         {/* TRAILER */}
         <section className={styles.section} id="trailer">
-          <h2 className={styles.sectionTitle}>Announcement Trailer</h2>
+          <h2 className={styles.sectionTitle} style={{ textAlign: "center" }}>Announcement Trailer</h2>
           <div className={styles.trailerWrap} onClick={() => setVideoOpen(true)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`${BASE}/trailer_thumbnail.png`} alt="Trailer" className={styles.trailerThumb} />
@@ -170,10 +170,18 @@ export default function WindsWavesClient() {
         <section className={styles.section} id="starters">
           <h2 className={styles.sectionTitle}>First Partner Pokemon</h2>
 
-          {/* Group shot */}
+          {/* Group shot — official starters reveal photo */}
           <div className={styles.starterGroupShot}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${BASE}/p05_01.png`} alt="All three starter Pokemon" className={styles.starterGroupImg} />
+            <img src="/ww-starters-group.jpg" alt="Browt, Pombon, and Gecqua — the three starter Pokemon" className={styles.starterGroupImg} />
+          </div>
+
+          {/* Preload all starter art to eliminate switching lag */}
+          <div style={{ display: "none" }} aria-hidden="true">
+            {STARTERS.map((s) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={s.name} src={s.art} alt="" />
+            ))}
           </div>
 
           <p className={styles.starterGroupDesc}>
@@ -216,6 +224,7 @@ export default function WindsWavesClient() {
               <div className={styles.starterArtWrap}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  key={starter.name}
                   src={starter.art}
                   alt={starter.name}
                   className={styles.starterArt}
