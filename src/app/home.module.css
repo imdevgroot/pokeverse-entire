@@ -989,26 +989,68 @@
 }
 
 /* ─── RESPONSIVE ──────────────────────────────────────────── */
-@media (max-width: 1280px) { .portal { grid-template-columns: 230px 1fr 268px; } }
+@media (max-width: 1280px) {
+  .portal { grid-template-columns: 220px 1fr 260px; }
+}
+
+@media (max-width: 1100px) {
+  .portal { grid-template-columns: 200px 1fr 240px; }
+  .topBarActions { gap: 0; }
+  .topBarBtn { padding: 7px 10px; font-size: 11px; }
+}
 
 @media (max-width: 1024px) {
   .portal { grid-template-columns: 1fr; }
   .sidebar { display: none; }
+  .topBarLogo { width: auto; border-right: none; padding: 0 16px; }
   .rightPanel {
+    grid-column: 1;
     position: static; height: auto;
     border-left: none; border-top: 1px solid rgba(59,76,202,0.22);
     flex-direction: row; flex-wrap: wrap; padding: 14px;
+    overflow: hidden;
   }
   .rightPanel .podPanel,
   .rightPanel .forgottenPanel,
-  .rightPanel .codPanel { flex: 1 1 250px; }
+  .rightPanel .codPanel { flex: 1 1 240px; min-width: 0; }
   .main { padding: 14px; }
+  .starterCardRow { grid-template-columns: repeat(3, 1fr); }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .topBarActions { display: none; }
+  .topBarSearch { max-width: none; margin: 0 12px; }
+  .heroBanner { min-height: 200px; }
+  .heroBannerContent { padding: 16px 18px; gap: 10px; }
+  .heroBannerLogo { width: 200px; }
+  .heroBannerDesc { display: none; }
+  .heroBannerActions { gap: 8px; }
+  .heroBannerCta { padding: 9px 16px; font-size: 12px; }
+  .newsGrid { grid-template-columns: 1fr 1fr; }
+  .starterCardRow { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .quickLinks { gap: 5px; }
+  .rightPanel { flex-direction: column; }
+  .rightPanel .podPanel,
+  .rightPanel .forgottenPanel,
+  .rightPanel .codPanel { flex: 1 1 auto; width: 100%; }
+}
+
+@media (max-width: 480px) {
   .topBarSearch { display: none; }
+  .topBarLogoText { font-size: 18px; }
+  .topBarVersion { display: none; }
+  .heroBannerLogo { width: 160px; }
   .newsGrid { grid-template-columns: 1fr; }
-  .heroBanner { min-height: 230px; }
-  .heroBannerContent { padding: 20px; }
-  .heroBannerLogo { width: 220px; }
+  .starterCardRow { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .starterMiniArt { width: 52px; height: 52px; }
+  .starterMiniName { font-size: 11px; }
+  .main { padding: 10px; }
+  .newsSectionHeader { padding: 8px 10px; }
+  .newsSectionTitleText { font-size: 13px; }
+  .heroBanner { min-height: 180px; border-radius: 10px; }
+  .heroBannerContent { padding: 14px; }
+  .heroBannerCta { padding: 8px 14px; font-size: 11px; }
+  .quickLink { font-size: 10.5px; padding: 4px 10px; }
+  .latestNewsDateDay { font-size: 18px; }
+  .codDisplayCase { aspect-ratio: 2.5/3.5; max-height: 200px; }
 }
