@@ -465,29 +465,21 @@ export default function PortalHome() {
             ))}
           </div>
 
-          {/* Starters group showcase */}
+          {/* Starters — 3 individual clickable cards */}
           <div style={{ marginBottom: 16 }}>
-            <div className={styles.subSectionLabel}>Meet the Starters</div>
-            <Link href="/winds-waves#starters" className={styles.startersGroupCard}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/ww-starters-group.jpg" alt="Browt, Pombon, and Gecqua" className={styles.startersGroupImg} />
-              <div className={styles.startersGroupOverlay}>
-                <div className={styles.startersGroupTitle}>Browt · Pombon · Gecqua</div>
-                <div className={styles.startersGroupSub}>Choose your first partner Pokemon</div>
-              </div>
-            </Link>
-          </div>
-
-          {/* Characters */}
-          <div style={{ marginBottom: 16 }}>
-            <div className={styles.subSectionLabel}>Characters</div>
-            <div className={styles.charStrip}>
-              {WW_CHARACTERS.map((c) => (
-                <div key={c.name} className={styles.charCard}>
-                  <div className={styles.charAvatarPlaceholder}><UsersIcon /></div>
-                  <div className={styles.charName}>{c.name}</div>
-                  <div className={styles.charRole}>{c.role}</div>
-                </div>
+            <div className={styles.subSectionLabel}>First Partner Pokemon</div>
+            <div className={styles.starterCardRow}>
+              {[
+                { name: "Browt", type: "Grass", color: "#78C850", art: `${WW_BASE}/starter_grass.png` },
+                { name: "Pombon", type: "Fire", color: "#F08030", art: `${WW_BASE}/starter_fire.png` },
+                { name: "Gecqua", type: "Water", color: "#6890F0", art: `${WW_BASE}/starter_water.png` },
+              ].map((s) => (
+                <Link key={s.name} href="/winds-waves#starters" className={styles.starterMiniCard} style={{ "--sc": s.color } as React.CSSProperties}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={s.art} alt={s.name} className={styles.starterMiniArt} />
+                  <div className={styles.starterMiniName}>{s.name}</div>
+                  <div className={styles.starterMiniType} style={{ background: s.color }}>{s.type}</div>
+                </Link>
               ))}
             </div>
           </div>
