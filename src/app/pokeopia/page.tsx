@@ -82,6 +82,7 @@ const FEATURES = [
 export default function PokeopiaPage() {
   const [activeChar, setActiveChar] = useState(0);
   const [activeGallery, setActiveGallery] = useState(0);
+  const [trailerOpen, setTrailerOpen] = useState(false);
 
   const char = CHARACTERS[activeChar];
 
@@ -195,17 +196,26 @@ export default function PokeopiaPage() {
 
       {/* Official trailer */}
       <div>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#e8edf5", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Trailer</h2>
-        <div style={{ position: "relative", borderRadius: 12, overflow: "hidden", border: "1px solid #1e2d42" }}>
+        <h2 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "#e8edf5", marginBottom: 16, paddingBottom: 12, borderBottom: "1px solid #1e2d42" }}>Official Trailer</h2>
+        <div style={{ position: "relative", borderRadius: 12, overflow: "hidden", border: "1px solid #1e2d42", cursor: "pointer" }} onClick={() => setTrailerOpen(true)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${ASSETS}/index/img-trailer.jpg`} alt="Pokemon Pokopia Trailer" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
-          <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.45)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>
-            <a href="https://pokopia.pokemon.com/en-us/" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.92)", color: "#0a0e18", padding: "10px 20px", borderRadius: 8, fontSize: 13, fontWeight: 700, textDecoration: "none", fontFamily: "var(--font-body)" }}>
-              Watch on Official Site
-            </a>
+          <img src="https://img.youtube.com/vi/-zpr21HzJ9Q/maxresdefault.jpg" alt="Pokemon Pokopia Trailer" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }} />
+          <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.4)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ width: 60, height: 60, borderRadius: "50%", background: "rgba(255,255,255,0.9)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 20px rgba(0,0,0,0.5)", transition: "transform 0.2s" }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#0a0e18"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
           </div>
         </div>
       </div>
+
+      {trailerOpen && (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }} onClick={() => setTrailerOpen(false)}>
+          <div style={{ width: "100%", maxWidth: 960, position: "relative" }} onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setTrailerOpen(false)} style={{ position: "absolute", top: -42, right: 0, background: "transparent", border: "1px solid rgba(255,255,255,0.25)", color: "white", fontSize: 13, padding: "6px 14px", borderRadius: 7, cursor: "pointer", fontFamily: "var(--font-body)" }}>Close</button>
+            <iframe style={{ width: "100%", aspectRatio: "16/9", borderRadius: 12, border: "none", display: "block" }} src="https://www.youtube.com/embed/-zpr21HzJ9Q?autoplay=1" title="Pokemon Pokopia Official Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
